@@ -120,10 +120,14 @@ namespace LoseJack.Core
 
             playerHand.Add(deckManager.DrawCard());
             int playerTotal = DeckManager.EvaluateHand(playerHand);
-            if (playerTotal > 21 || playerTotal == 21)
+            if (playerTotal > 21)
             {
                 dealerHoleCardFaceUp = true;
                 BeginResolution();
+            }
+            else if (playerTotal == 21)
+            {
+                StartCoroutine(DealerRoutine());
             }
         }
 
@@ -230,7 +234,7 @@ namespace LoseJack.Core
             SetState(GameState.Betting);
         }
 
-        public void SetState(GameState state)
+        private void SetState(GameState state)
         {
             currentState = state;
             RefreshButtonLocks();
