@@ -4,7 +4,6 @@ using System.Linq;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Random = UnityEngine.Random;
 
 // PrimeTween's UI Toolkit transform tweens take VisualElement.transform, which Unity 6 marks obsolete (it still works).
 #pragma warning disable CS0618
@@ -12,7 +11,7 @@ using Random = UnityEngine.Random;
 namespace LoseJack.UI
 {
     /// <summary>
-    /// One main menu button. On hover the bars swap to their hover version, the label turns dark, both slam in bigger and more tilted,
+    /// One menu button (main menu, settings). On hover the bars swap to their hover version, the label turns dark, both slam in bigger and more tilted,
     /// and the hover group appears; each of its shapes keeps easing to a new random pose. Leaving swaps the normal bars back,
     /// and they and the label ease from the hover pose back to rest.
     /// Layout: [0] bar group (red bar, black bar), optional hover group, then the Label.
@@ -29,22 +28,29 @@ namespace LoseJack.UI
 
         public Label Label { get; }
 
-        /// <summary>Off during the entrance: hover and click do nothing.</summary>
-        public bool Interactive { get; set; }
+        /// <summary>Off during the entrance: hover and click do nothing. Turning it on hovers if the pointer is already there.</summary>
+        public bool Interactive
+        {
+            get => interactive;
+            set
+            {
+                interactive = value;
+                if (value && pointerInside) Enter();
+            }
+        }
 
-        private readonly MainMenuAnimation anim;
+        private readonly HoverMotion hover;
         private readonly VisualElement[] bars, hoverBars; // bars: kept here because the idle runner later wraps them
-        private VisualElement[] shapes;
-        private Tween[] shapeTweens;
+        private RandomMover[] shapes;
         private float restTilt;
         private Color restColor;
-        private bool hovered;
+        private bool interactive, hovered, pointerInside;
         private readonly List<Tween> slams = new();
 
         /// <param name="hoverBarImages">Hover version of each bar (back, front), drawn over it on hover.</param>
-        public MenuButton(VisualElement root, Texture2D[] hoverBarImages, MainMenuAnimation anim)
+        public MenuButton(VisualElement root, Texture2D[] hoverBarImages, HoverMotion hover)
         {
-            this.anim = anim;
+            this.hover = hover;
             Bars = root[0];
             Label = (Label)root[root.childCount - 1];
             if (root.childCount > 2) SetHoverGroup(root[1], root[1]);
@@ -60,8 +66,16 @@ namespace LoseJack.UI
 
             // Only the root takes the pointer. It never moves, so the growing label can't make the hover flicker.
             root.pickingMode = PickingMode.Position;
-            root.RegisterCallback<PointerEnterEvent>(_ => Enter());
-            root.RegisterCallback<PointerLeaveEvent>(_ => Leave());
+            root.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                pointerInside = true;
+                Enter();
+            });
+            root.RegisterCallback<PointerLeaveEvent>(_ =>
+            {
+                pointerInside = false;
+                Leave();
+            });
             root.RegisterCallback<ClickEvent>(_ => { if (Interactive) Clicked?.Invoke(this); });
         }
 
@@ -70,8 +84,8 @@ namespace LoseJack.UI
         {
             HoverGroup = shown;
             shown.style.visibility = Visibility.Hidden;
-            shapes = shapeRoot.childCount > 0 ? shapeRoot.Children().ToArray() : new[] { shapeRoot };
-            shapeTweens = new Tween[shapes.Length];
+            VisualElement[] parts = shapeRoot.childCount > 0 ? shapeRoot.Children().ToArray() : new[] { shapeRoot };
+            shapes = parts.Select(p => new RandomMover(p, hover.shapes)).ToArray();
         }
 
         /// <summary>Reads the label's rest tilt and color. Call once the layout is resolved.</summary>
@@ -86,18 +100,30 @@ namespace LoseJack.UI
             foreach (Tween t in slams) t.Stop();
             slams.Clear();
             if (shapes == null) return;
-            for (int i = 0; i < shapes.Length; i++)
+            foreach (RandomMover shape in shapes) shape.Stop();
+        }
+
+        /// <summary>Snaps back to the normal look at once (no release motion, no event). Call after CaptureRest.</summary>
+        public void Reset()
+        {
+            hovered = false;
+            Stop();
+            Label.style.color = restColor;
+            SetPose(Label, Vector3.one, restTilt);
+            for (int i = 0; i < hoverBars.Length; i++)
             {
-                shapeTweens[i].Stop();
-                Pose.Rest.ApplyTo(shapes[i]);
+                ShowHoverBar(i, false);
+                SetPose(bars[i], Vector3.one, 0f);
+                SetPose(hoverBars[i], Vector3.one, 0f);
             }
+            if (HoverGroup != null) HoverGroup.style.visibility = Visibility.Hidden;
         }
 
         private void Enter()
         {
             if (!Interactive || hovered) return;
             hovered = true;
-            HoverMotion h = anim.hover;
+            HoverMotion h = hover;
             Stop();
             foreach (VisualElement bar in bars) SetPose(bar, Vector3.one, 0f); // in case a release was cut short
 
@@ -106,7 +132,7 @@ namespace LoseJack.UI
             if (HoverGroup != null)
             {
                 HoverGroup.style.visibility = Visibility.Visible;
-                for (int i = 0; i < shapes.Length; i++) MoveShape(i, Pose.Rest);
+                foreach (RandomMover shape in shapes) shape.Play();
             }
 
             Slam(Label, restTilt, h.slamScale, h.slamTilt, h.scale, h.tilt);
@@ -115,7 +141,8 @@ namespace LoseJack.UI
             Hovered?.Invoke(this);
         }
 
-        private void Leave()
+        /// <summary>Ends the hover (also called by the pointer leaving). Does nothing when not hovered.</summary>
+        public void Leave()
         {
             if (!hovered) return;
             hovered = false;
@@ -144,7 +171,7 @@ namespace LoseJack.UI
         // Oversized and over-tilted on the first frame, then settles into the hover pose. Tilts are added to restTilt.
         private void Slam(VisualElement element, float restTilt, float slamScale, float slamTilt, float scale, float tilt)
         {
-            TweenSettings settle = anim.hover.settle;
+            TweenSettings settle = hover.settle;
             Quaternion from = Quaternion.Euler(0f, 0f, restTilt + slamTilt);
             element.style.scale = new Scale(Vector2.one * slamScale);
             element.style.rotate = new Rotate(new Angle(restTilt + slamTilt, AngleUnit.Degree));
@@ -155,7 +182,7 @@ namespace LoseJack.UI
         // Eases an element from the pose of poseFrom back to rest (scale 1, rest tilt).
         private void Release(VisualElement element, VisualElement poseFrom, float restTilt)
         {
-            TweenSettings back = anim.hover.release;
+            TweenSettings back = hover.release;
             Vector3 scale = poseFrom.style.scale.value.value;
             // Read the tilt from the matrix: the style stores it as angle + axis, so its angle alone loses the sign.
             Quaternion tilt = poseFrom.transform.matrix.rotation;
@@ -169,23 +196,6 @@ namespace LoseJack.UI
         {
             element.style.scale = new Scale(scale);
             element.style.rotate = new Rotate(new Angle(tilt, AngleUnit.Degree));
-        }
-
-        // Eases one shape from its last pose to a new random one, then starts the next move from there.
-        // Each shape picks its own pose and duration, so the shapes never move in step.
-        private void MoveShape(int i, Pose from)
-        {
-            HoverMotion h = anim.hover;
-            VisualElement shape = shapes[i];
-            var to = new Pose
-            {
-                scale = new Vector2(Random.Range(h.jitterScaleX.x, h.jitterScaleX.y), Random.Range(h.jitterScaleY.x, h.jitterScaleY.y)),
-                rotation = Random.Range(-h.jitterRotation, h.jitterRotation),
-                offset = new Vector2(Random.Range(-h.jitterOffset.x, h.jitterOffset.x), Random.Range(-h.jitterOffset.y, h.jitterOffset.y)),
-            };
-            var timing = new TweenSettings(Random.Range(h.jitterDuration.x, h.jitterDuration.y), h.jitterEase, useUnscaledTime: true);
-            shapeTweens[i] = Tween.Custom(0f, 1f, timing, t => Pose.Lerp(from, to, t).ApplyTo(shape))
-                                  .OnComplete(() => MoveShape(i, to));
         }
 
         /// <summary>A full-size image child (scale-to-fit), ignoring the pointer.</summary>
@@ -203,28 +213,6 @@ namespace LoseJack.UI
             element.style.backgroundRepeat = BackgroundPropertyHelper.ConvertScaleModeToBackgroundRepeat(ScaleMode.ScaleToFit);
             element.style.backgroundSize = BackgroundPropertyHelper.ConvertScaleModeToBackgroundSize(ScaleMode.ScaleToFit);
             return element;
-        }
-
-        private struct Pose
-        {
-            public Vector2 scale, offset;
-            public float rotation;
-
-            public static readonly Pose Rest = new() { scale = Vector2.one };
-
-            public static Pose Lerp(Pose a, Pose b, float t) => new()
-            {
-                scale = Vector2.LerpUnclamped(a.scale, b.scale, t),
-                offset = Vector2.LerpUnclamped(a.offset, b.offset, t),
-                rotation = Mathf.LerpUnclamped(a.rotation, b.rotation, t),
-            };
-
-            public void ApplyTo(VisualElement element)
-            {
-                element.style.scale = new Scale(scale);
-                element.style.rotate = new Rotate(new Angle(rotation, AngleUnit.Degree));
-                element.style.translate = new Translate(offset.x, offset.y);
-            }
         }
     }
 }
