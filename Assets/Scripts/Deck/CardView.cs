@@ -26,14 +26,14 @@ namespace LoseJack.Deck
 
         private static string GetRankLabel(int rank)
         {
-            switch (rank)
+            return rank switch
             {
-                case 1: return "A";
-                case 11: return "J";
-                case 12: return "Q";
-                case 13: return "K";
-                default: return rank.ToString();
-            }
+                1 => "A",
+                11 => "J",
+                12 => "Q",
+                13 => "K",
+                _ => (global::System.String)rank.ToString(),
+            };
         }
     }
 }
