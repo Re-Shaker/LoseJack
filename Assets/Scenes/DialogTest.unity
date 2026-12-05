@@ -272,6 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ccb3285901f261bd92dd6b092425023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animations: {fileID: 11400000, guid: 325fe3ea82fc039984296b6250a25e89, type: 2}
   charactersPerSecond: 40
 --- !u!1 &1300000001
 GameObject:
