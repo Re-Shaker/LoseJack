@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using LoseJack.Audio;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -144,7 +145,11 @@ namespace LoseJack.UI
             parts[(int)back] = button.Bars[0];          // red bar
             parts[(int)back + 1] = button.Bars[1];      // black bar
             parts[(int)back + 2] = button.Label;
-            button.Hovered += b => spot.Aim(b.Bars);
+            button.Hovered += b =>
+            {
+                spot.Aim(b.Bars);
+                SoundManager.PlayUi(UISound.Hover);
+            };
             button.Unhovered += _ => spot.Release();
             button.Clicked += OnClicked;
             return button;
@@ -152,6 +157,7 @@ namespace LoseJack.UI
 
         private void OnClicked(MenuButton button)
         {
+            SoundManager.PlayUi(UISound.Click);
             if (button == newGame) NewGameClicked?.Invoke();
             else if (button == settings) SettingsClicked?.Invoke();
             // LOAD: no function yet.
