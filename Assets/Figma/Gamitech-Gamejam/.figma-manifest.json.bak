@@ -1,0 +1,2113 @@
+{
+    "schemaVersion": 1,
+    "fileName": "Gamitech Gamejam",
+    "fileId": "bf6d9208da1b5f749fc8c32384b2a4ab",
+    "tokens": [],
+    "screens": [
+        {
+            "kind": "",
+            "assetName": "Frame-2",
+            "rootNodeId": "50:10",
+            "contentHash": "ab3f60748aa0558c",
+            "generated": [
+                "images/img-03z1wzo0ep0mpn022y0dx0y0ifpg-43808.png",
+                "images/img-1ha6aac174yild0s9m2ew1mcpbju-282116.png",
+                "images/img-daea998244a02b770171fe6375669e53-281.svg",
+                "images/img-a014b58e689588558cb63d577b888bee-272.svg",
+                "images/img-f671c69ccd4b3eb8b08f15ca3641eac5-661.svg",
+                "images/img-b2e7d44542e0b5ce2bedf5ffa2bdde3c-229.svg",
+                "images/img-b2c294e43b6851241256812a3381a3ee-727.svg",
+                "Frame-2.uss",
+                "Frame-2.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "50:10",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "frame-2",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1920px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "1080px"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        },
+                        {
+                            "k": "overflow",
+                            "v": "hidden"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:167",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 1920.0,
+                    "innerH": 1080.0,
+                    "containerW": 1920.0,
+                    "containerH": 1080.0,
+                    "containerIdX": "50:10",
+                    "containerIdY": "50:10",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "678.5px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "889px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "-75px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "258px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:165",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -75.25,
+                    "placementOffsetY": 258.0,
+                    "isGroup": false,
+                    "innerW": 678.5001220703125,
+                    "innerH": 889.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "655.5px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "874px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "15px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-03z1wzo0ep0mpn022y0dx0y0ifpg-43808.png?fileID=2800000&guid=faaf62ce0dcb7964ba3172f7296de7b1&type=3#img-03z1wzo0ep0mpn022y0dx0y0ifpg-43808\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-and-crop"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:166",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -75.25,
+                    "placementOffsetY": 258.0,
+                    "isGroup": false,
+                    "innerW": 678.5001220703125,
+                    "innerH": 889.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "662.25px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "883px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "16px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-1ha6aac174yild0s9m2ew1mcpbju-282116.png?fileID=2800000&guid=e1fb277ddb11b5146aee95b22bb6d0d9&type=3#img-1ha6aac174yild0s9m2ew1mcpbju-282116\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-and-crop"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:162",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 1920.0,
+                    "innerH": 1080.0,
+                    "containerW": 1920.0,
+                    "containerH": 1080.0,
+                    "containerIdX": "50:10",
+                    "containerIdY": "50:10",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1772.29px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "497.351px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "148px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "619px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:84",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 148.0,
+                    "placementOffsetY": 619.0,
+                    "isGroup": false,
+                    "innerW": 1772.2904052734375,
+                    "innerH": 497.3511047363281,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 2.377774715423584,
+                    "turnByBox": true,
+                    "turnW": 1747.045654296875,
+                    "turnH": 324.2585144042969,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1758.993px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "396.452px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#8C0D0D"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "13px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "101px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-daea998244a02b770171fe6375669e53-281.svg?fileID=7388822144124034973&guid=10e70681677e7d947942c31062307953&type=3#img-daea998244a02b770171fe6375669e53-281\")"
+                        },
+                        {
+                            "k": "background-position-x",
+                            "v": "20.613%"
+                        },
+                        {
+                            "k": "background-position-y",
+                            "v": "21.263%"
+                        },
+                        {
+                            "k": "background-size",
+                            "v": "99.148% 80.968%"
+                        },
+                        {
+                            "k": "background-repeat",
+                            "v": "no-repeat"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:83",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 148.0,
+                    "placementOffsetY": 619.0,
+                    "isGroup": false,
+                    "innerW": 1772.2904052734375,
+                    "innerH": 497.3511047363281,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 2.377774715423584,
+                    "turnByBox": true,
+                    "turnW": 1740.449462890625,
+                    "turnH": 324.2585144042969,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1752.402px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "396.178px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#1C1010"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "88px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-a014b58e689588558cb63d577b888bee-272.svg?fileID=7388822144124034973&guid=949553ec7f840d3408aae0cc9a10d081&type=3#img-a014b58e689588558cb63d577b888bee-272\")"
+                        },
+                        {
+                            "k": "background-position-x",
+                            "v": "21.995%"
+                        },
+                        {
+                            "k": "background-position-y",
+                            "v": "21.341%"
+                        },
+                        {
+                            "k": "background-size",
+                            "v": "99.121% 81.024%"
+                        },
+                        {
+                            "k": "background-repeat",
+                            "v": "no-repeat"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:16",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/3",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 148.0,
+                    "placementOffsetY": 619.0,
+                    "isGroup": false,
+                    "innerW": 1772.2904052734375,
+                    "innerH": 497.3511047363281,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 2.377774715423584,
+                    "turnByBox": true,
+                    "turnW": 1676.8466796875,
+                    "turnH": 274.8580017089844,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1686.805px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "344.182px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "25px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "117px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-f671c69ccd4b3eb8b08f15ca3641eac5-661.svg?fileID=7388822144124034973&guid=ecab5bd4ebc3df3419835cfa98f26eba&type=3#img-f671c69ccd4b3eb8b08f15ca3641eac5-661\")"
+                        },
+                        {
+                            "k": "background-position-x",
+                            "v": "18.536%"
+                        },
+                        {
+                            "k": "background-position-y",
+                            "v": "7.158%"
+                        },
+                        {
+                            "k": "background-size",
+                            "v": "99.182% 84.839%"
+                        },
+                        {
+                            "k": "background-repeat",
+                            "v": "no-repeat"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:19",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/4",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 148.0,
+                    "placementOffsetY": 619.0,
+                    "isGroup": true,
+                    "innerW": 1772.2904052734375,
+                    "innerH": 497.3511047363281,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 4.205510139465332,
+                    "turnByBox": true,
+                    "turnW": 793.090087890625,
+                    "turnH": 151.0041961669922,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "802.024px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "208.72px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "305px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:28",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/4/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 453.140380859375,
+                    "placementOffsetY": 618.9998779296875,
+                    "isGroup": false,
+                    "innerW": 802.02392578125,
+                    "innerH": 208.7198944091797,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 4.205510139465332,
+                    "turnByBox": true,
+                    "turnW": 742.8123779296875,
+                    "turnH": 145.31260681152344,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "751.464px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "199.359px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#681414"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "50px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-b2e7d44542e0b5ce2bedf5ffa2bdde3c-229.svg?fileID=7388822144124034973&guid=73423aa80ff7e8c4da7fae6907b36c5e&type=3#img-b2e7d44542e0b5ce2bedf5ffa2bdde3c-229\")"
+                        },
+                        {
+                            "k": "background-position-x",
+                            "v": "31.666%"
+                        },
+                        {
+                            "k": "background-position-y",
+                            "v": "2.303%"
+                        },
+                        {
+                            "k": "background-size",
+                            "v": "98.075% 91.293%"
+                        },
+                        {
+                            "k": "background-repeat",
+                            "v": "no-repeat"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:21",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/4/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 453.140380859375,
+                    "placementOffsetY": 618.9998779296875,
+                    "isGroup": false,
+                    "innerW": 802.02392578125,
+                    "innerH": 208.7198944091797,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 4.205510139465332,
+                    "turnByBox": true,
+                    "turnW": 715.208984375,
+                    "turnH": 126.8583984375,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "722.583px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "178.931px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "1px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "24px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-b2c294e43b6851241256812a3381a3ee-727.svg?fileID=7388822144124034973&guid=0bf8298dc85e36142a32c48e1f13509f&type=3#img-b2c294e43b6851241256812a3381a3ee-727\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:22",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/4/3",
+                    "tag": "Label",
+                    "classes": "unity-label",
+                    "isText": true,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 453.140380859375,
+                    "placementOffsetY": 618.9998779296875,
+                    "isGroup": false,
+                    "innerW": 802.02392578125,
+                    "innerH": 208.7198944091797,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 3.655470609664917,
+                    "turnByBox": false,
+                    "turnW": 232.0,
+                    "turnH": 122.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "rotate",
+                            "v": "-3.655deg"
+                        },
+                        {
+                            "k": "color",
+                            "v": "#1C1010"
+                        },
+                        {
+                            "k": "-unity-font-definition",
+                            "v": "url(\"project://database/Assets/UI/Fonts/BebasNeue-Regular.ttf?fileID=12800000&guid=add3c0ea6d9d24a49baa0204f7c2542d&type=3#BebasNeue-Regular\")"
+                        },
+                        {
+                            "k": "font-size",
+                            "v": "101.304px"
+                        },
+                        {
+                            "k": "white-space",
+                            "v": "nowrap"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "215px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "62px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "50:29",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Frame-2",
+                    "path": "1/2/5",
+                    "tag": "Label",
+                    "classes": "unity-label",
+                    "isText": true,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 148.0,
+                    "placementOffsetY": 619.0,
+                    "isGroup": false,
+                    "innerW": 1772.2904052734375,
+                    "innerH": 497.3511047363281,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.687549352645874,
+                    "turnByBox": false,
+                    "turnW": 976.7720947265625,
+                    "turnH": 192.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "976.772px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "192px"
+                        },
+                        {
+                            "k": "rotate",
+                            "v": "-0.688deg"
+                        },
+                        {
+                            "k": "color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "-unity-font-definition",
+                            "v": "url(\"project://database/Assets/UI/Fonts/Arsenal-Bold.ttf?fileID=12800000&guid=280ad2e5c2b6cd4488fbba655ce48397&type=3#Arsenal-Bold\")"
+                        },
+                        {
+                            "k": "font-size",
+                            "v": "40px"
+                        },
+                        {
+                            "k": "-unity-font-style",
+                            "v": "bold"
+                        },
+                        {
+                            "k": "white-space",
+                            "v": "normal"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "481px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "197px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [
+                {
+                    "key": "screen:50:10",
+                    "name": "frame-2"
+                }
+            ],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "DialogFixed",
+            "rootNodeId": "82:213",
+            "contentHash": "890f365e91b19069",
+            "generated": [
+                "images/img-03z1wzo0ep0mpn022y0dx0y0ifpg-43808.png",
+                "images/img-1ha6aac174yild0s9m2ew1mcpbju-282116.png",
+                "images/img-18kr3wz1s3e7ih0clwmyp12kkff2-19207.png",
+                "images/img-0abb3ne0s1vl0o00zh0rg03yb472-17435.png",
+                "images/img-17573ei17uzt090oaq85l18y2sr4-19342.png",
+                "images/img-13v6f0d0dxl8hz1dvlxcy14moqsn-7742.png",
+                "images/img-0wb79c5079vau41f7jemz00uqevz-12170.png",
+                "DialogFixed.uss",
+                "DialogFixed.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "82:213",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "dialogfixed",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1920px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "1080px"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        },
+                        {
+                            "k": "overflow",
+                            "v": "hidden"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:214",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 1920.0,
+                    "innerH": 1080.0,
+                    "containerW": 1920.0,
+                    "containerH": 1080.0,
+                    "containerIdX": "82:213",
+                    "containerIdY": "82:213",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "678.5px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "889px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "-75px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "258px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:215",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -75.25,
+                    "placementOffsetY": 258.0,
+                    "isGroup": false,
+                    "innerW": 678.5001220703125,
+                    "innerH": 889.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "655.5px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "874px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "15px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-03z1wzo0ep0mpn022y0dx0y0ifpg-43808.png?fileID=2800000&guid=faaf62ce0dcb7964ba3172f7296de7b1&type=3#img-03z1wzo0ep0mpn022y0dx0y0ifpg-43808\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-and-crop"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:216",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -75.25,
+                    "placementOffsetY": 258.0,
+                    "isGroup": false,
+                    "innerW": 678.5001220703125,
+                    "innerH": 889.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "662.25px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "883px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "16px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-1ha6aac174yild0s9m2ew1mcpbju-282116.png?fileID=2800000&guid=e1fb277ddb11b5146aee95b22bb6d0d9&type=3#img-1ha6aac174yild0s9m2ew1mcpbju-282116\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-and-crop"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:217",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 1920.0,
+                    "innerH": 1080.0,
+                    "containerW": 1920.0,
+                    "containerH": 1080.0,
+                    "containerIdX": "82:213",
+                    "containerIdY": "82:213",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1757px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "491.409px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "151px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "566px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:239",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 151.38778686523438,
+                    "placementOffsetY": 565.533935546875,
+                    "isGroup": false,
+                    "innerW": 1757.0,
+                    "innerH": 491.4090881347656,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1744px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "321px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "13px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "170px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-18kr3wz1s3e7ih0clwmyp12kkff2-19207.png?fileID=2800000&guid=6c646ee5749706f489959cafe82ba777&type=3#img-18kr3wz1s3e7ih0clwmyp12kkff2-19207\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:238",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 151.38778686523438,
+                    "placementOffsetY": 565.533935546875,
+                    "isGroup": false,
+                    "innerW": 1757.0,
+                    "innerH": 491.4090881347656,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1737px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "321px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "158px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-0abb3ne0s1vl0o00zh0rg03yb472-17435.png?fileID=2800000&guid=033e45fc1d3ac614a86b5c9ab5381248&type=3#img-0abb3ne0s1vl0o00zh0rg03yb472-17435\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:237",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/3",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 151.38778686523438,
+                    "placementOffsetY": 565.533935546875,
+                    "isGroup": false,
+                    "innerW": 1757.0,
+                    "innerH": 491.4090881347656,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "1673px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "292px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "25px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "174px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-17573ei17uzt090oaq85l18y2sr4-19342.png?fileID=2800000&guid=9051d5e27209bbd45af306c04ffc883f&type=3#img-17573ei17uzt090oaq85l18y2sr4-19342\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:221",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/4",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 151.38778686523438,
+                    "placementOffsetY": 565.533935546875,
+                    "isGroup": true,
+                    "innerW": 1757.0,
+                    "innerH": 491.4090881347656,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 4.205510139465332,
+                    "turnByBox": true,
+                    "turnW": 812.8992919921875,
+                    "turnH": 247.97239685058594,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "828.886px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "306.879px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "279px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:235",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/4/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 430.1915283203125,
+                    "placementOffsetY": 565.53369140625,
+                    "isGroup": false,
+                    "innerW": 828.8861083984375,
+                    "innerH": 306.8789978027344,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "737px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "182px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "78px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "54px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-13v6f0d0dxl8hz1dvlxcy14moqsn-7742.png?fileID=2800000&guid=468e235ce5759e240b7c62fcebc96f9b&type=3#img-13v6f0d0dxl8hz1dvlxcy14moqsn-7742\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:226",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/4/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 430.1915283203125,
+                    "placementOffsetY": 565.53369140625,
+                    "isGroup": false,
+                    "innerW": 828.8861083984375,
+                    "innerH": 306.8789978027344,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "751px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "178px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "14px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "74px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Gamitech-Gamejam/images/img-0wb79c5079vau41f7jemz00uqevz-12170.png?fileID=2800000&guid=cf269784c453db943b5afe045b5b5f2b&type=3#img-0wb79c5079vau41f7jemz00uqevz-12170\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:224",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/4/3",
+                    "tag": "Label",
+                    "classes": "unity-label",
+                    "isText": true,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 430.1915283203125,
+                    "placementOffsetY": 565.53369140625,
+                    "isGroup": false,
+                    "innerW": 828.8861083984375,
+                    "innerH": 306.8789978027344,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 3.655470609664917,
+                    "turnByBox": false,
+                    "turnW": 232.0,
+                    "turnH": 122.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "rotate",
+                            "v": "-3.655deg"
+                        },
+                        {
+                            "k": "color",
+                            "v": "#1C1010"
+                        },
+                        {
+                            "k": "-unity-font-definition",
+                            "v": "url(\"project://database/Assets/UI/Fonts/BebasNeue-Regular.ttf?fileID=12800000&guid=add3c0ea6d9d24a49baa0204f7c2542d&type=3#BebasNeue-Regular\")"
+                        },
+                        {
+                            "k": "font-size",
+                            "v": "101.304px"
+                        },
+                        {
+                            "k": "white-space",
+                            "v": "nowrap"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "238px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "115px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "82:225",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "DialogFixed",
+                    "path": "1/2/5",
+                    "tag": "Label",
+                    "classes": "unity-label",
+                    "isText": true,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 151.38778686523438,
+                    "placementOffsetY": 565.533935546875,
+                    "isGroup": false,
+                    "innerW": 1757.0,
+                    "innerH": 491.4090881347656,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.687549352645874,
+                    "turnByBox": false,
+                    "turnW": 976.7720947265625,
+                    "turnH": 192.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "976.772px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "192px"
+                        },
+                        {
+                            "k": "rotate",
+                            "v": "-0.688deg"
+                        },
+                        {
+                            "k": "color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "-unity-font-definition",
+                            "v": "url(\"project://database/Assets/UI/Fonts/Arsenal-Bold.ttf?fileID=12800000&guid=280ad2e5c2b6cd4488fbba655ce48397&type=3#Arsenal-Bold\")"
+                        },
+                        {
+                            "k": "font-size",
+                            "v": "40px"
+                        },
+                        {
+                            "k": "-unity-font-style",
+                            "v": "bold"
+                        },
+                        {
+                            "k": "white-space",
+                            "v": "normal"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "478px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "251px"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [
+                {
+                    "key": "screen:82:213",
+                    "name": "dialogfixed"
+                }
+            ],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        }
+    ],
+    "foreign": [],
+    "collections": [],
+    "defaultMode": "",
+    "variables": [],
+    "modeTokens": []
+}
