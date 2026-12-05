@@ -3,6 +3,7 @@ namespace LoseJack.Economy
     public class VaultEconomy
     {
         private const int HandsPerQuota = 10;
+        private int quotaVaultSeed;
 
         public int Wallet { get; private set; }
         public int CurrentBet { get; private set; }
@@ -41,6 +42,7 @@ namespace LoseJack.Economy
 
             QuotaIndex = index;
             CurrentQuotaTarget = target;
+            quotaVaultSeed = vaultSeed;
             VaultAmount = vaultSeed;
             HandsLeft = HandsPerQuota;
             CurrentBet = 0;
@@ -72,6 +74,45 @@ namespace LoseJack.Economy
             LossStreak++;
             CurrentBet = 0;
             IsAllIn = false;
+        }
+
+        public int CalculateShatterPayout(bool isExact21)
+        {
+            if (!isExact21 && !IsAllIn)
+            {
+                return 0;
+            }
+
+            int payout = CalculatePayout(GetShatterMultiplier(false));
+            if (payout > BiggestSingleShatter)
+            {
+                BiggestSingleShatter = payout;
+            }
+
+            VaultAmount = quotaVaultSeed;
+            LossStreak = 0;
+            return payout;
+        }
+
+        public void ResetStreak()
+        {
+            LossStreak = 0;
+        }
+
+        public int GetProjectedShatter(bool assumeAllIn)
+        {
+            return CalculatePayout(GetShatterMultiplier(assumeAllIn));
+        }
+
+        private long GetShatterMultiplier(bool assumeAllIn)
+        {
+            return (assumeAllIn || IsAllIn ? 3L : 1L) + LossStreak;
+        }
+
+        private int CalculatePayout(long multiplier)
+        {
+            long payout = (long)VaultAmount * multiplier;
+            return payout > int.MaxValue ? int.MaxValue : (int)payout;
         }
     }
 }
