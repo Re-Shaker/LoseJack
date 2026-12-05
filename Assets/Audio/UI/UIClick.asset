@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4774e255a2eca943a01e326f0db2ae7, type: 3}
   m_Name: UIClick
   m_EditorClassIdentifier: 
-  clip: {fileID: 0}
+  clip: {fileID: 8300000, guid: 6d071eb054484064e9eb2cba6a1971c7, type: 3}
   volume: 1
   pitch: 1
   pitchVariation: 0.05
