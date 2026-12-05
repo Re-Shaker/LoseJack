@@ -16,6 +16,7 @@ public class GameplayView : MonoBehaviour
 
     [Header("Top Bar")]
     [SerializeField] private TMP_Text quotaText;
+    [SerializeField] private Slider quotaSlider;
     [SerializeField] private TMP_Text handsText;
     [SerializeField] private TMP_Text streakText;
 
@@ -66,6 +67,13 @@ public class GameplayView : MonoBehaviour
         var eco = gameManager.VaultEconomy;
 
         quotaText.text = $"${eco.Wallet:N0} / ${eco.CurrentQuotaTarget:N0}";
+        float quotaProgress = eco.CurrentQuotaTarget > 0
+            ? (float)eco.Wallet / eco.CurrentQuotaTarget
+            : 0f;
+        quotaSlider.value = Mathf.MoveTowards(
+            quotaSlider.value,
+            Mathf.Clamp01(quotaProgress),
+            Time.deltaTime * 1.5f);
         handsText.text = $"HANDS {eco.HandsLeft}/10";
         streakText.text = $"STREAK +{eco.LossStreak}x";
         streakText.gameObject.SetActive(eco.LossStreak > 0);
