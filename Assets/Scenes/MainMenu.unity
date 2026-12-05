@@ -301,6 +301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   menu: {fileID: 1200000004}
   settings: {fileID: 1300000102}
+  gameScene: GameplayTest
 --- !u!1001 &1300000100
 PrefabInstance:
   m_ObjectHideFlags: 0
