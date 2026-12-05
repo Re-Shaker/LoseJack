@@ -36,7 +36,6 @@ namespace LoseJack.UI
         private VisualElement aFace;
         private IdleRunner idle;
         private Sequence entrance;
-        private float entranceSeconds;
         private MenuLight spot;
         private CardFlip flip;
 
@@ -99,11 +98,6 @@ namespace LoseJack.UI
             idle = new IdleRunner(parts); // after the lookups: it wraps every part in a container
 
             idle.Play(animations.idle);
-            entrance = UIMotion.Play(animations.enter, parts);
-            entranceSeconds = entrance.durationTotal;
-            entrance.OnComplete(this, s => s.SetInteractive(true));
-            spot.Appear();
-
             frame.RegisterCallbackOnce<GeometryChangedEvent>(_ => OnFirstLayout());
         }
 
@@ -114,7 +108,7 @@ namespace LoseJack.UI
             idle.Stop();
             foreach (MenuButton b in buttons) b.Stop();
             spot.Stop();
-            flip?.Stop();
+            flip?.Reset(0f);
             flip = null;
             frame = null;
         }
@@ -135,13 +129,31 @@ namespace LoseJack.UI
             if (newGame.HoverGroup != null)
                 foreach (MenuButton b in buttons)
                     if (b.HoverGroup == null) CopyHoverGroup(newGame, b);
+        }
 
-            flip = new CardFlip(aCard, aFace, entranceSeconds + animations.flip.firstDelay, animations);
+        /// <summary>
+        /// Plays the entrance, turns on the light and restarts the A card's flip timer. The buttons react once it ends.
+        /// MainMenuFlow calls it as a transition reveals the menu: on start, and on the way back from Settings.
+        /// </summary>
+        public void PlayEntrance()
+        {
+            if (frame == null) return;
+            entrance.Stop();
+            SetInteractive(false);
+            if (flip != null) // a replay: the clicked button kept its hover look under the cover
+                foreach (MenuButton b in buttons) b.Reset();
+
+            entrance = UIMotion.Play(animations.enter, parts);
+            entrance.OnComplete(this, s => s.SetInteractive(true));
+            spot.Appear();
+            float firstFlip = entrance.durationTotal + animations.flip.firstDelay;
+            if (flip == null) flip = new CardFlip(aCard, aFace, null, firstFlip, animations.flip);
+            else flip.Reset(firstFlip);
         }
 
         private MenuButton AddButton(VisualElement root, MenuPart back)
         {
-            var button = new MenuButton(root, hoverBars ?? Array.Empty<Texture2D>(), animations);
+            var button = new MenuButton(root, hoverBars ?? Array.Empty<Texture2D>(), animations.hover);
             parts[(int)back] = button.Bars[0];          // red bar
             parts[(int)back + 1] = button.Bars[1];      // black bar
             parts[(int)back + 2] = button.Label;

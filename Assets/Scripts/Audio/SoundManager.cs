@@ -129,12 +129,16 @@ namespace LoseJack.Audio
 
         public float GetVolume(VolumeChannel channel) => volumes[(int)channel];
 
-        public void SetVolume(VolumeChannel channel, float value)
+        /// <param name="save">False: change it for now only (e.g. while a settings slider is dragged); it isn't saved for the next session.</param>
+        public void SetVolume(VolumeChannel channel, float value, bool save = true)
         {
             value = Mathf.Clamp01(value);
             volumes[(int)channel] = value;
-            PlayerPrefs.SetFloat(Key(channel), value);
-            saveAt = Time.unscaledTime + 0.5f;
+            if (save)
+            {
+                PlayerPrefs.SetFloat(Key(channel), value);
+                saveAt = Time.unscaledTime + 0.5f;
+            }
             ApplyVolumes();
             VolumeChanged?.Invoke(channel, value);
         }

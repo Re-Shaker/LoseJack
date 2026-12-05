@@ -27,11 +27,12 @@ namespace LoseJack.UI
             beam.style.opacity = 0f;
         }
 
-        /// <summary>Fades in to dim (when the menu opens).</summary>
+        /// <summary>Snaps back to rest and fades in to dim (when the menu opens).</summary>
         public void Appear()
         {
             LightMotion s = anim.spotlight;
-            fade.Stop();
+            Stop();
+            beam.transform.rotation = Quaternion.identity; // it may still point at the button clicked before
             fade = Tween.VisualElementOpacity(beam, new TweenSettings<float>(0f, s.dimOpacity, s.appear));
         }
 
