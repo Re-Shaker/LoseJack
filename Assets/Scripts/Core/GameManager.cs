@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using LoseJack.Deck;
 using LoseJack.Economy;
@@ -17,6 +18,7 @@ namespace LoseJack.Core
         private readonly List<CardData> playerHand = new();
         private readonly List<CardData> dealerHand = new();
         private readonly List<CardView> activeCardViews = new();
+        private bool dealerHoleCardFaceUp;
 
         public GameState CurrentState => currentState;
         public DeckManager DeckManager => deckManager;
@@ -24,6 +26,7 @@ namespace LoseJack.Core
         public IReadOnlyList<CardData> PlayerHand => playerHand;
         public IReadOnlyList<CardData> DealerHand => dealerHand;
         public IReadOnlyList<CardView> ActiveCardViews => activeCardViews;
+        public bool DealerHoleCardFaceUp => dealerHoleCardFaceUp;
 
         private void Awake()
         {
@@ -38,6 +41,7 @@ namespace LoseJack.Core
             playerHand.Clear();
             dealerHand.Clear();
             ClearCardViews();
+            dealerHoleCardFaceUp = false;
             SetState(GameState.Betting);
         }
 
@@ -51,14 +55,14 @@ namespace LoseJack.Core
             int wallet = vaultEconomy.Wallet;
             if (wallet <= 0)
             {
-                Debug.LogWarning("Cannot place a bet with an empty wallet.", this);
+                Debug.LogWarning("Dompetmu kosong bro!", this);
                 return;
             }
 
             int bet = isAllIn ? wallet : Mathf.Clamp(amount, 0, wallet);
             if (bet <= 0)
             {
-                Debug.LogWarning("Bet amount must be greater than zero.", this);
+                Debug.LogWarning("Betnya lebih dari nol dong bro!", this);
                 return;
             }
 
@@ -71,6 +75,81 @@ namespace LoseJack.Core
 
             vaultEconomy.CommitBet(bet, allIn);
             SetState(GameState.Dealing);
+            StartCoroutine(DealInitialCards());
+        }
+
+        private IEnumerator DealInitialCards()
+        {
+            if (currentState != GameState.Dealing)
+            {
+                yield break;
+            }
+
+            playerHand.Clear();
+            dealerHand.Clear();
+            dealerHoleCardFaceUp = false;
+
+            playerHand.Add(deckManager.DrawCard());
+            yield return null;
+            dealerHand.Add(deckManager.DrawCard());
+            yield return null;
+            playerHand.Add(deckManager.DrawCard());
+            yield return null;
+            dealerHand.Add(deckManager.DrawCard());
+            yield return null;
+
+            if (DeckManager.EvaluateHand(playerHand) == 21)
+            {
+                dealerHoleCardFaceUp = true;
+                SetState(GameState.Resolving);
+                yield break;
+            }
+
+            SetState(GameState.PlayerTurn);
+        }
+
+        public void OnHitClicked()
+        {
+            if (currentState != GameState.PlayerTurn)
+            {
+                return;
+            }
+
+            playerHand.Add(deckManager.DrawCard());
+            int playerTotal = DeckManager.EvaluateHand(playerHand);
+            if (playerTotal > 21 || playerTotal == 21)
+            {
+                dealerHoleCardFaceUp = true;
+                SetState(GameState.Resolving);
+            }
+        }
+
+        public void OnStandClicked()
+        {
+            if (currentState != GameState.PlayerTurn)
+            {
+                return;
+            }
+
+            StartCoroutine(DealerRoutine());
+        }
+
+        private IEnumerator DealerRoutine()
+        {
+            if (currentState != GameState.PlayerTurn)
+            {
+                yield break;
+            }
+
+            SetState(GameState.DealerTurn);
+            dealerHoleCardFaceUp = true;
+            while (DeckManager.EvaluateHand(dealerHand) < 17)
+            {
+                dealerHand.Add(deckManager.DrawCard());
+                yield return null;
+            }
+
+            SetState(GameState.Resolving);
         }
 
         public void SetState(GameState state)
