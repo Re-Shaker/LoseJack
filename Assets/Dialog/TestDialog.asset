@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16721f85bc4841ce6b8e27338845426b, type: 3}
+  m_Name: TestDialog
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker: {fileID: 11400000, guid: 988425ff39229af84f03ed33ad2f3cb5, type: 2}
+    text: "Welcome to Vault 21. Take a seat, the cards are still warm."
+  - speaker: {fileID: 11400000, guid: 988425ff39229af84f03ed33ad2f3cb5, type: 2}
+    text: "Here, losing a hand isn't the end. Every loss pays twice your bet into the Glass Vault."
+  - speaker: {fileID: 11400000, guid: 988425ff39229af84f03ed33ad2f3cb5, type: 2}
+    text: "Win with exactly 21, or win while All-In, and the Vault shatters. Everything inside is yours."
+  - speaker: {fileID: 11400000, guid: 988425ff39229af84f03ed33ad2f3cb5, type: 2}
+    text: "Lose to win. Shall we begin?"
