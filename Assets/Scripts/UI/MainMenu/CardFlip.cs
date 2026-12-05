@@ -5,29 +5,33 @@ using UnityEngine.UIElements;
 namespace LoseJack.UI
 {
     /// <summary>
-    /// Flips the A card in the title sideways now and then (MainMenuAnimation.flip).
-    /// UI Toolkit can't rotate in 3D, so the flip squashes the card's width; the "A" hides while the back faces out.
+    /// Flips a card sideways now and then (FlipMotion). Used by the main menu's A card and the settings card.
+    /// UI Toolkit can't rotate in 3D, so the flip squashes the card's width. While the card's back faces out,
+    /// the face hides and the other side (if any) shows.
     /// </summary>
     public class CardFlip
     {
         private readonly VisualElement tilt, squash;
-        private readonly VisualElement face;
-        private readonly MainMenuAnimation anim;
+        private readonly VisualElement face, otherSide;
+        private readonly FlipMotion motion;
         private float timer;
+        private float turned; // turns done so far (a half turn shows the other side)
         private Tween flip;
 
-        /// <param name="card">The A card group: the card images and the "A" Label.</param>
-        /// <param name="face">The "A" (Label or image). It hides while the card's back faces out.</param>
+        /// <param name="card">The card group: everything in it flips.</param>
+        /// <param name="face">Shown at rest; hidden while the back faces out.</param>
+        /// <param name="otherSide">Shown while the back faces out, or null (main menu: the card's own art is its back).</param>
         /// <param name="firstDelay">Seconds before the first flip.</param>
-        public CardFlip(VisualElement card, VisualElement face, float firstDelay, MainMenuAnimation anim)
+        public CardFlip(VisualElement card, VisualElement face, VisualElement otherSide, float firstDelay, FlipMotion motion)
         {
             this.face = face;
-            this.anim = anim;
+            this.otherSide = otherSide;
+            this.motion = motion;
             timer = firstDelay;
 
             // The card art is drawn tilted, so squashing scale.x directly would skew it.
             // tilt > squash > untilt > card: the squash then runs along the card's own width.
-            float angle = anim.flip.cardTilt;
+            float angle = motion.cardTilt;
             tilt = Layer(angle);
             squash = Layer(0f);
             VisualElement untilt = Layer(-angle);
@@ -35,6 +39,7 @@ namespace LoseJack.UI
             card.Add(tilt);
             tilt.Add(squash);
             squash.Add(untilt);
+            Apply(0f, 0f);
         }
 
         /// <summary>Counts down to the next flip. Call every frame with unscaled delta time.</summary>
@@ -42,27 +47,33 @@ namespace LoseJack.UI
         {
             timer -= deltaTime;
             if (timer > 0f) return;
-            FlipMotion f = anim.flip;
+            FlipMotion f = motion;
             timer = f.timing.duration + Random.Range(f.interval.x, f.interval.y);
             flip.Stop();
-            flip = Tween.Custom(new TweenSettings<float>(0f, 2f * Mathf.PI, f.timing), Apply);
+            float start = turned;
+            turned += f.turn;
+            flip = Tween.Custom(new TweenSettings<float>(0f, 1f, f.timing), t => Apply(start, t));
         }
 
-        public void Stop()
+        /// <summary>Stops, shows the face, and waits this many seconds before the next flip.</summary>
+        public void Reset(float delay)
         {
             flip.Stop();
-            Apply(0f);
+            turned = 0f;
+            timer = delay;
+            Apply(0f, 0f);
         }
 
-        // theta 0..2pi: a full turn. cos gives the visible width, sin(theta/2) the lift (highest mid-flip).
-        private void Apply(float theta)
+        // start: turns done before this flip; t: 0..1 through it. cos gives the visible width, sin(t*pi) the lift (highest mid-flip).
+        private void Apply(float start, float t)
         {
-            FlipMotion f = anim.flip;
-            float width = Mathf.Cos(theta);
-            float up = Mathf.Sin(theta * 0.5f);
+            FlipMotion f = motion;
+            float width = Mathf.Cos((start + t * f.turn) * 2f * Mathf.PI);
+            float up = Mathf.Sin(t * Mathf.PI);
             squash.style.scale = new Scale(new Vector2(Mathf.Abs(width), 1f + f.stretch * up));
             tilt.style.translate = new Translate(0f, -f.lift * up);
             face.style.visibility = width >= 0f ? Visibility.Visible : Visibility.Hidden;
+            if (otherSide != null) otherSide.style.visibility = width >= 0f ? Visibility.Hidden : Visibility.Visible;
         }
 
         private static VisualElement Layer(float degrees)

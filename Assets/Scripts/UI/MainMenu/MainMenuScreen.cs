@@ -114,7 +114,7 @@ namespace LoseJack.UI
             idle.Stop();
             foreach (MenuButton b in buttons) b.Stop();
             spot.Stop();
-            flip?.Stop();
+            flip?.Reset(0f);
             flip = null;
             frame = null;
         }
@@ -136,12 +136,12 @@ namespace LoseJack.UI
                 foreach (MenuButton b in buttons)
                     if (b.HoverGroup == null) CopyHoverGroup(newGame, b);
 
-            flip = new CardFlip(aCard, aFace, entranceSeconds + animations.flip.firstDelay, animations);
+            flip = new CardFlip(aCard, aFace, null, entranceSeconds + animations.flip.firstDelay, animations.flip);
         }
 
         private MenuButton AddButton(VisualElement root, MenuPart back)
         {
-            var button = new MenuButton(root, hoverBars ?? Array.Empty<Texture2D>(), animations);
+            var button = new MenuButton(root, hoverBars ?? Array.Empty<Texture2D>(), animations.hover);
             parts[(int)back] = button.Bars[0];          // red bar
             parts[(int)back + 1] = button.Bars[1];      // black bar
             parts[(int)back + 2] = button.Label;

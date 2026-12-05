@@ -71,7 +71,7 @@ namespace LoseJack.UI
         public LightMotion spotlight = new();
     }
 
-    /// <summary>Button hover: the bars swap to their hover version, which slams in with the label; the hover group shapes move.</summary>
+    /// <summary>Menu button hover (main menu and settings): the bars swap to their hover version, which slams in with the label; the hover group shapes move.</summary>
     [Serializable]
     public class HoverMotion
     {
@@ -108,31 +108,19 @@ namespace LoseJack.UI
         [Tooltip("Label color while hovered (over the white front bar).")]
         public Color textColor = Color.black;
 
-        [Header("Hover group motion: each shape eases to a random pose, then on to the next")]
-        [Tooltip("Random seconds per move (min, max). Each shape picks its own, so they never move in step.")]
-        public Vector2 jitterDuration = new(0.3f, 0.5f);
-
-        [Tooltip("Ease of each move.")]
-        public Ease jitterEase = Ease.InOutSine;
-
-        [Tooltip("Random horizontal scale range.")]
-        public Vector2 jitterScaleX = new(0.95f, 1.08f);
-
-        [Tooltip("Random vertical scale range.")]
-        public Vector2 jitterScaleY = new(0.92f, 1.1f);
-
-        [Tooltip("Random rotation, degrees each way.")]
-        public float jitterRotation = 2.5f;
-
-        [Tooltip("Random offset, pixels each way.")]
-        public Vector2 jitterOffset = new(5f, 4f);
+        [Tooltip("Hover group shapes: while hovered, each keeps easing to a new random pose, starting where the last move ended.")]
+        public RandomMotion shapes = new()
+        {
+            moveSeconds = new(0.3f, 0.5f), moveEase = Ease.InOutSine,
+            scaleX = new(0.95f, 1.08f), scaleY = new(0.92f, 1.1f), rotation = 2.5f, offset = new(5f, 4f),
+        };
 
         [Header("Hover group copied from NEW to LOAD and SETTINGS")]
         [Tooltip("Size of the copy, as a multiple of NEW's hover group (1 = same size). Read when the menu opens.")]
         public Vector2 copySize = Vector2.one;
     }
 
-    /// <summary>The A card in the title flips sideways now and then.</summary>
+    /// <summary>A card flips sideways now and then (the A card in the title, the settings card).</summary>
     [Serializable]
     public class FlipMotion
     {
@@ -147,6 +135,9 @@ namespace LoseJack.UI
 
         [Tooltip("One full flip. Keep Use Unscaled Time.")]
         public TweenSettings timing = new(0.38f, Ease.InOutSine, useUnscaledTime: true);
+
+        [Tooltip("Turns per flip. 1 = all the way round (the same side faces out after). 0.5 = half a turn (the sides swap each flip).")]
+        [Range(0.5f, 1f)] public float turn = 1f;
 
         [Tooltip("How far the card lifts during the flip, in pixels.")]
         public float lift = 12f;
