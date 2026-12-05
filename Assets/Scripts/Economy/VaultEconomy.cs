@@ -76,6 +76,20 @@ namespace LoseJack.Economy
             IsAllIn = false;
         }
 
+        public void ApplyPushRefund()
+        {
+            Wallet += CurrentBet;
+            CurrentBet = 0;
+            IsAllIn = false;
+        }
+
+        public void ResolveSafeWin()
+        {
+            CurrentBet = 0;
+            IsAllIn = false;
+            LossStreak = 0;
+        }
+
         public int CalculateShatterPayout(bool isExact21)
         {
             if (!isExact21 && !IsAllIn)
@@ -91,6 +105,8 @@ namespace LoseJack.Economy
 
             VaultAmount = quotaVaultSeed;
             LossStreak = 0;
+            CurrentBet = 0;
+            IsAllIn = false;
             return payout;
         }
 
