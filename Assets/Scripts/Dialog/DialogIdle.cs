@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using PrimeTween;
 using UnityEngine;
@@ -7,27 +6,25 @@ using UnityEngine.UIElements;
 // PrimeTween's UI Toolkit transform tweens take VisualElement.transform, which Unity 6 marks obsolete (it still works).
 #pragma warning disable CS0618
 
-namespace LoseJack.UI
+namespace LoseJack.Dialog
 {
     /// <summary>
-    /// Runs idle loops (IdleLoop) on UI parts.
+    /// Runs the idle loops of the dialog box (DialogAnimation.idle) while it's open.
     /// Each part gets a wrapper element, and the loops move the wrapper, so they never fight
     /// the part's own enter/exit tweens. Call Dispose to put the parts back where they were.
     /// </summary>
-    public class IdleRunner
+    public class DialogIdle
     {
         private readonly VisualElement[] parts, wrappers;
         private readonly List<Tween> tweens = new();
 
-        /// <param name="parts">The parts, indexed by the part enum. Null entries are skipped.</param>
-        public IdleRunner(VisualElement[] parts)
+        /// <param name="parts">The dialog parts, indexed by DialogPart.</param>
+        public DialogIdle(VisualElement[] parts)
         {
             this.parts = parts;
             wrappers = new VisualElement[parts.Length];
             for (int i = 0; i < parts.Length; i++)
             {
-                if (parts[i] == null) continue;
-
                 // Same rect as the parent, so the part keeps its position inside it.
                 var wrapper = new VisualElement { pickingMode = PickingMode.Ignore };
                 wrapper.style.position = Position.Absolute;
@@ -44,21 +41,19 @@ namespace LoseJack.UI
         }
 
         /// <summary>(Re)starts the loops.</summary>
-        public void Play<TPart>(IdleLoop<TPart>[] loops) where TPart : Enum
+        public void Play(IdleLoop[] loops)
         {
             Stop();
             foreach (VisualElement w in wrappers) // a loop removed since the last Play must not leave its part off-rest
             {
-                if (w == null) continue;
                 w.style.translate = new Translate(0f, 0f);
                 w.style.rotate = new Rotate(new Angle(0f, AngleUnit.Degree));
                 w.style.scale = new Scale(Vector2.one);
             }
 
-            foreach (IdleLoop<TPart> loop in loops)
+            foreach (IdleLoop loop in loops)
             {
-                VisualElement w = wrappers[Convert.ToInt32(loop.part)];
-                if (w == null) continue;
+                VisualElement w = wrappers[(int)loop.part];
                 if (loop.kind != IdleKind.Offset) // offset ignores the pivot, so it must not overwrite the other loops' one
                     w.style.transformOrigin = new TransformOrigin(Length.Percent(loop.pivot.x), Length.Percent(loop.pivot.y));
 
@@ -89,7 +84,6 @@ namespace LoseJack.UI
             Stop();
             for (int i = 0; i < parts.Length; i++)
             {
-                if (wrappers[i] == null) continue;
                 VisualElement parent = wrappers[i].parent;
                 if (parent != null) parent.Insert(parent.IndexOf(wrappers[i]), parts[i]);
                 wrappers[i].RemoveFromHierarchy();
