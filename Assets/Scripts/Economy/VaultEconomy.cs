@@ -49,7 +49,6 @@ namespace LoseJack.Economy
             ConsecutiveLosses = 0;
             LossStreak = 0;
             IsAllIn = false;
-            BiggestSingleShatter = 0;
         }
 
         public void CommitBet(int amount, bool allIn)

@@ -45,6 +45,7 @@ namespace LoseJack.Core
             ClearCardViews();
             dealerHoleCardFaceUp = false;
             SetState(GameState.Betting);
+            vaultEconomy.BiggestSingleShatter = 0;
         }
 
         public void PlaceBet(int amount, bool isAllIn)
@@ -181,6 +182,7 @@ namespace LoseJack.Core
             bool playerWon = !playerBust && (dealerTotal > 21 || playerTotal > dealerTotal);
             bool allInLoss = !playerWon && vaultEconomy.IsAllIn;
             bool isExact21 = playerTotal == 21;
+            int betAmount = vaultEconomy.CurrentBet;
             vaultEconomy.ConsumeHand();
 
             if (!playerWon)
@@ -189,6 +191,7 @@ namespace LoseJack.Core
             }
             else if (isExact21 || vaultEconomy.IsAllIn)
             {
+                vaultEconomy.CreditWallet((long)betAmount * 2);
                 int payout = vaultEconomy.CalculateShatterPayout(isExact21);
                 vaultEconomy.CreditWallet(payout);
             }
