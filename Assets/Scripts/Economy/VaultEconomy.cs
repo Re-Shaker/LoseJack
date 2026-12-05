@@ -65,6 +65,28 @@ namespace LoseJack.Economy
             IsAllIn = allIn;
         }
 
+        public void ConsumeHand()
+        {
+            if (HandsLeft <= 0)
+            {
+                throw new System.InvalidOperationException("No hands remain in the current quota.");
+            }
+
+            HandsLeft--;
+        }
+
+        public void CreditWallet(long amount)
+        {
+            if (amount < 0)
+            {
+                throw new System.ArgumentOutOfRangeException(nameof(amount));
+            }
+
+            Wallet = amount > int.MaxValue - (long)Wallet
+                ? int.MaxValue
+                : Wallet + (int)amount;
+        }
+
         public void ApplyLossDeposit()
         {
             long deposit = (long)CurrentBet * 2;
