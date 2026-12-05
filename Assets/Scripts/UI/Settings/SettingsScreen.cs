@@ -11,6 +11,8 @@ namespace LoseJack.UI
     /// The settings screen imported from Figma (Setting.uxml): the three volume sliders, BACK and CONFIRM.
     /// Hidden until Open(). Dragging a slider changes the volume at once; CONFIRM saves it, BACK puts the old volumes back.
     /// All motion comes from a SettingsAnimation asset. Raises Closed once it has closed.
+    /// If something listens to CloseClicked, BACK and CONFIRM only raise it and that listener closes the screen
+    /// (the main menu does it under the card transition); otherwise the screen closes itself with its exit.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class SettingsScreen : MonoBehaviour
@@ -28,6 +30,9 @@ namespace LoseJack.UI
         [SerializeField] private float fillEdgeAngle = 35f;
 
         public event Action Closed;
+
+        /// <summary>BACK (false) or CONFIRM (true) was clicked. The listener must call Close(keep).</summary>
+        public event Action<bool> CloseClicked;
 
         public bool IsOpen { get; private set; }
 
@@ -178,19 +183,20 @@ namespace LoseJack.UI
             motion.OnComplete(this, s => s.SetInteractive(true));
         }
 
-        /// <summary>Closes the screen with its exit. keep: save the slider volumes; otherwise put the old ones back.</summary>
-        public void Close(bool keep)
+        /// <summary>Closes the screen with its exit. keep: save the slider volumes; otherwise put the old ones back. instant: hide at once, no exit.</summary>
+        public void Close(bool keep, bool instant = false)
         {
             if (frame == null || !IsOpen || closing) return;
             closing = true;
             SetInteractive(false);
-            for (int i = 0; i < 3; i++)
-            {
-                if (!SoundManager.Instance) break;
-                SoundManager.Instance.SetVolume(Channels[i], keep ? sliders[i].Value : openVolumes[i], save: keep);
-            }
+            ApplyVolumes(keep);
 
             motion.Stop();
+            if (instant)
+            {
+                Hide();
+                return;
+            }
             motion = UIMotion.Play(animations.exit, parts, toPose: true);
             motion.OnComplete(this, s => s.Hide());
         }
@@ -224,8 +230,24 @@ namespace LoseJack.UI
         private void OnClicked(MenuButton button)
         {
             bool keep = button == confirm;
-            Close(keep); // first, so BACK's sound plays at the restored volume
+            if (CloseClicked != null)
+            {
+                // The listener closes the screen later (under its transition): no second click until then,
+                // and BACK puts the old volumes back now, so its sound plays at the restored volume.
+                SetInteractive(false);
+                if (!keep) ApplyVolumes(false);
+                CloseClicked(keep);
+            }
+            else Close(keep); // first, so BACK's sound plays at the restored volume
             SoundManager.PlayUi(keep ? UISound.Click : UISound.Back);
+        }
+
+        // keep: save the slider volumes; otherwise put the volumes from Open back (unsaved).
+        private void ApplyVolumes(bool keep)
+        {
+            if (!SoundManager.Instance) return;
+            for (int i = 0; i < 3; i++)
+                SoundManager.Instance.SetVolume(Channels[i], keep ? sliders[i].Value : openVolumes[i], save: keep);
         }
 
         private void SetInteractive(bool on)
