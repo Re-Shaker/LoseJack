@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4774e255a2eca943a01e326f0db2ae7, type: 3}
   m_Name: UIHover
   m_EditorClassIdentifier: 
-  clip: {fileID: 0}
+  clip: {fileID: 8300000, guid: 82d11730f87df1b4297089059be47e09, type: 3}
   volume: 0.6
   pitch: 1
   pitchVariation: 0.08
