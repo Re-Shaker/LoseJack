@@ -1,4 +1,5 @@
 using System;
+using LoseJack.UI;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -49,7 +50,7 @@ namespace LoseJack.Dialog
         private Label speakerName, bodyText;
         private InputAction submitAction, clickAction;
         private Sequence motion;
-        private DialogIdle idle;
+        private IdleRunner idle;
 
         private DialogSequence sequence;
         private int lineIndex;
@@ -96,7 +97,7 @@ namespace LoseJack.Dialog
             parts[(int)DialogPart.Box] = box;
             speakerName = box[3].Q<Label>();
             bodyText = (Label)box[4];
-            idle = new DialogIdle(parts); // after the lookups: it wraps every part in a container
+            idle = new IdleRunner(parts); // after the lookups: it wraps every part in a container
 
             frame.style.display = IsPlaying ? DisplayStyle.Flex : DisplayStyle.None;
             if (IsPlaying)
@@ -127,6 +128,11 @@ namespace LoseJack.Dialog
             sequence = newSequence;
             lineIndex = 0;
             playFrame = Time.frameCount; // the click that started the dialog must not also advance it
+            if (!isActiveAndEnabled) // disabled: OnEnable shows the box and the first line
+            {
+                Started?.Invoke();
+                return;
+            }
             frame.style.display = DisplayStyle.Flex;
             if (animations)
             {
@@ -171,7 +177,7 @@ namespace LoseJack.Dialog
         private void Hide()
         {
             frame.style.display = DisplayStyle.None;
-            idle.Stop();
+            idle?.Stop(); // null while disabled
         }
 
         private void Update()
@@ -213,10 +219,10 @@ namespace LoseJack.Dialog
             LineStarted?.Invoke(line);
         }
 
-        private void Animate(PartMotion[] motions, bool toPose = false)
+        private void Animate(PartMotion<DialogPart>[] motions, bool toPose = false)
         {
             motion.Complete(); // finish the previous motion so parts never keep a half-way pose
-            motion = DialogAnimation.Play(motions, parts, toPose);
+            motion = UIMotion.Play(motions, parts, toPose);
         }
 
         /// <summary>Seconds to wait after showing text[i]: the base speed plus any punctuation pause.</summary>
