@@ -21,6 +21,7 @@ namespace LoseJack.Core
         private bool dealerHoleCardFaceUp;
 
         public GameState CurrentState => currentState;
+        public bool IsVictory { get; private set; }
         public DeckManager DeckManager => deckManager;
         public VaultEconomy VaultEconomy => vaultEconomy;
         public IReadOnlyList<CardData> PlayerHand => playerHand;
@@ -38,6 +39,7 @@ namespace LoseJack.Core
         public void StartRun()
         {
             vaultEconomy.SetupQuota(0);
+            IsVictory = false;
             playerHand.Clear();
             dealerHand.Clear();
             ClearCardViews();
@@ -87,6 +89,7 @@ namespace LoseJack.Core
 
             playerHand.Clear();
             dealerHand.Clear();
+            ClearCardViews();
             dealerHoleCardFaceUp = false;
 
             playerHand.Add(deckManager.DrawCard());
@@ -101,7 +104,7 @@ namespace LoseJack.Core
             if (DeckManager.EvaluateHand(playerHand) == 21)
             {
                 dealerHoleCardFaceUp = true;
-                SetState(GameState.Resolving);
+                BeginResolution();
                 yield break;
             }
 
@@ -120,7 +123,7 @@ namespace LoseJack.Core
             if (playerTotal > 21 || playerTotal == 21)
             {
                 dealerHoleCardFaceUp = true;
-                SetState(GameState.Resolving);
+                BeginResolution();
             }
         }
 
@@ -149,7 +152,82 @@ namespace LoseJack.Core
                 yield return null;
             }
 
+            BeginResolution();
+        }
+
+        private void BeginResolution()
+        {
             SetState(GameState.Resolving);
+            ResolveHand();
+        }
+
+        private void ResolveHand()
+        {
+            int playerTotal = DeckManager.EvaluateHand(playerHand);
+            int dealerTotal = DeckManager.EvaluateHand(dealerHand);
+            bool playerBust = playerTotal > 21;
+
+            if (!playerBust && playerTotal == dealerTotal)
+            {
+                vaultEconomy.ApplyPushRefund();
+                SetState(GameState.Betting);
+                return;
+            }
+
+            bool playerWon = !playerBust && (dealerTotal > 21 || playerTotal > dealerTotal);
+            bool allInLoss = !playerWon && vaultEconomy.IsAllIn;
+            bool isExact21 = playerTotal == 21;
+            vaultEconomy.ConsumeHand();
+
+            if (!playerWon)
+            {
+                vaultEconomy.ApplyLossDeposit();
+            }
+            else if (isExact21 || vaultEconomy.IsAllIn)
+            {
+                int payout = vaultEconomy.CalculateShatterPayout(isExact21);
+                vaultEconomy.CreditWallet(payout);
+            }
+            else
+            {
+                vaultEconomy.CreditWallet((long)vaultEconomy.CurrentBet * 2);
+                vaultEconomy.ResolveSafeWin();
+            }
+
+            if (vaultEconomy.Wallet >= vaultEconomy.CurrentQuotaTarget)
+            {
+                SetState(GameState.QuotaClear);
+                StartCoroutine(AdvanceQuota());
+                return;
+            }
+
+            if (allInLoss || vaultEconomy.Wallet <= 0 || vaultEconomy.HandsLeft <= 0)
+            {
+                SetState(GameState.GameOver);
+                return;
+            }
+
+            SetState(GameState.Betting);
+        }
+
+        private IEnumerator AdvanceQuota()
+        {
+            yield return null;
+
+            int nextQuota = vaultEconomy.QuotaIndex + 1;
+            if (nextQuota > 2)
+            {
+                IsVictory = true;
+                SetState(GameState.GameOver);
+                yield break;
+            }
+
+            vaultEconomy.SetupQuota(nextQuota);
+            playerHand.Clear();
+            dealerHand.Clear();
+            ClearCardViews();
+            dealerHoleCardFaceUp = false;
+            SetState(GameState.Betting);
         }
 
         public void SetState(GameState state)
