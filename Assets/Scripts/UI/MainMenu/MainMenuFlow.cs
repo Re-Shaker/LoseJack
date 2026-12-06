@@ -1,4 +1,5 @@
 using System;
+using LoseJack.Audio;
 using UnityEngine;
 
 namespace LoseJack.UI
@@ -29,11 +30,20 @@ namespace LoseJack.UI
         }
 
         // In Start (after every OnEnable, before the first frame), so the screen is black from the first frame.
+        // Back from the game, the wipe is still covering the screen: the entrance starts as it reveals the menu.
         private void Start()
         {
             if (!menu) return;
-            if (TransitionScreen.Instance) TransitionScreen.Instance.Reveal(menu.PlayEntrance);
+            TransitionScreen transition = TransitionScreen.Instance;
+            if (transition && transition.IsPlaying) transition.Revealing += OnRevealing;
+            else if (transition) transition.Reveal(menu.PlayEntrance);
             else menu.PlayEntrance();
+        }
+
+        private void OnRevealing()
+        {
+            TransitionScreen.Instance.Revealing -= OnRevealing;
+            menu.PlayEntrance();
         }
 
         private void OnDisable()
@@ -42,6 +52,7 @@ namespace LoseJack.UI
             menu.SettingsClicked -= OpenSettings;
             menu.NewGameClicked -= StartGame;
             settings.CloseClicked -= CloseSettings;
+            if (TransitionScreen.Instance) TransitionScreen.Instance.Revealing -= OnRevealing;
         }
 
         // Settings starts its entrance as the wipe leaves (left-to-right).
@@ -52,8 +63,13 @@ namespace LoseJack.UI
 
         private void StartGame()
         {
-            if (TransitionScreen.Instance) TransitionScreen.Instance.Play(gameScene);
-            else Debug.LogError("MainMenuFlow: there is no TransitionScreen, so NEW does nothing.", this);
+            if (!TransitionScreen.Instance)
+            {
+                Debug.LogError("MainMenuFlow: there is no TransitionScreen, so NEW does nothing.", this);
+                return;
+            }
+            if (TransitionScreen.Instance.Play(gameScene) && !string.IsNullOrEmpty(gameScene) && SoundManager.Instance)
+                SoundManager.Instance.StopMusic();
         }
 
         // Without a TransitionScreen, or if it can't play (busy), the screens still swap instantly.

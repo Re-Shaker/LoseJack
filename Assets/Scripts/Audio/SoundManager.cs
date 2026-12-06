@@ -167,7 +167,9 @@ namespace LoseJack.Audio
         {
             if (!sound || !sound.clip) return;
             AudioSource voice = FreeVoice();
+            voice.Stop();
             voice.clip = sound.clip;
+            voice.time = StartOffset(sound);
             voice.volume = sound.volume * volumes[(int)VolumeChannel.Sfx];
             float random = 1f + UnityEngine.Random.Range(-sound.pitchVariation, sound.pitchVariation);
             voice.pitch = sound.pitch * random * Mathf.Pow(Semitone, pitchStep * semitonesPerStep);
@@ -186,7 +188,7 @@ namespace LoseJack.Audio
         private void FadeTo(Sound next)
         {
             fade.Stop();
-            if (music.isPlaying && musicFade > 0f)
+            if (music.isPlaying && musicFade > 0f && musicLevel > 0f)
                 fade = Tween.Custom(this, musicLevel, 0f, musicFade * musicLevel, (m, v) => m.SetMusicLevel(v), useUnscaledTime: true)
                     .OnComplete(this, m => m.StartTrack(next));
             else
@@ -200,6 +202,7 @@ namespace LoseJack.Audio
             if (!next || !next.clip) return;
 
             music.clip = next.clip;
+            music.time = StartOffset(next);
             music.pitch = next.pitch;
             music.Play();
             if (musicFade > 0f)
@@ -230,6 +233,9 @@ namespace LoseJack.Audio
             nextVoice = (nextVoice + 1) % voices.Length;
             return oldest;
         }
+
+        private static float StartOffset(Sound sound) =>
+            sound.startTime > 0f ? Mathf.Clamp(sound.startTime, 0f, Mathf.Max(0f, sound.clip.length - 0.001f)) : 0f;
 
         private static string Key(VolumeChannel channel) => "LoseJack.Volume." + channel;
     }

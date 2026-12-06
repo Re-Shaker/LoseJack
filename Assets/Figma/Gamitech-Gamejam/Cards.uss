@@ -1,6 +1,6 @@
 .cards {
     width: 2993px;
-    height: 1745px;
+    height: 2544px;
     flex-shrink: 0;
 }
 

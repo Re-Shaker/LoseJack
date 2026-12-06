@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LoseJack.Audio;
 using LoseJack.Deck;
 using PrimeTween;
 using UnityEngine;
@@ -10,7 +11,8 @@ namespace LoseJack.UI
 {
     /// <summary>
     /// One hand on the table (the player's or the dealer's), drawn in UI Toolkit. The cards fan out on an arc around the
-    /// hand's center; a new card flies in from the right while the others move over. RevealHidden flips the face-down card.
+    /// hand's center; a new card flies in from the right, lifted, leans into its slot and lands with a wobble, while the
+    /// others move over. RevealHidden lifts the face-down card, holds, flips it and slaps it down.
     /// Total counts only cards that have landed face up, so the number never shows a card before the player sees it.
     /// </summary>
     public class HandView
@@ -22,12 +24,17 @@ namespace LoseJack.UI
             public CardFlip flip; // only on a face-down card
             public bool faceUp, landed, flipped, flipOnLand;
             public Vector2 position; // offset from the hand's center
-            public float tilt;
-            public Tween move, reveal;
+            public Vector2 extra;    // reactions on top of the position (reveal lift, cheer, loss drop)
+            public float tilt, scale = 1f;
+            public Tween move, turn, bounce, react;
+            public Sequence reveal;
         }
 
         /// <summary>Raised when a card lands face up, a card turns face up, or the hand clears.</summary>
         public event Action TotalChanged;
+
+        /// <summary>Raised when a dealt card lands.</summary>
+        public event Action CardLanded;
 
         private readonly VisualElement layer;
         private readonly CardArt art;
@@ -62,7 +69,8 @@ namespace LoseJack.UI
             var card = new Card
             {
                 data = data, element = element, faceUp = faceUp,
-                position = motion.dealFrom - center, tilt = motion.dealSpin,
+                position = (side < 0f ? motion.dealerDealFrom : motion.dealFrom) - center, tilt = motion.dealSpin,
+                scale = motion.dealLift,
             };
             if (!faceUp)
             {
@@ -75,7 +83,10 @@ namespace LoseJack.UI
             cards.Add(card);
 
             for (int i = 0; i < cards.Count; i++)
-                MoveToSlot(cards[i], i, cards[i] == card ? motion.deal : motion.respace);
+            {
+                if (cards[i] == card) MoveToSlot(card, i, motion.deal, motion.dealTilt, lifted: true);
+                else MoveToSlot(cards[i], i, motion.respace, motion.respace, lifted: false);
+            }
         }
 
         /// <summary>Flips the face-down card(s) face up; one still flying flips when it lands.</summary>
@@ -89,61 +100,160 @@ namespace LoseJack.UI
             }
         }
 
-        /// <summary>The cards whip off the table and are removed.</summary>
+        /// <summary>The cards jump one after another (a win).</summary>
+        public void Cheer(float lift, float stagger, float seconds)
+        {
+            for (int i = 0; i < cards.Count; i++)
+            {
+                Card c = cards[i];
+                c.react.Stop();
+                var timing = new TweenSettings(seconds, Ease.Linear, startDelay: i * stagger, useUnscaledTime: true);
+                c.react = Tween.Custom(new TweenSettings<float>(0f, 1f, timing), t =>
+                {
+                    c.extra = new Vector2(0f, -lift * Mathf.Sin(t * Mathf.PI) * (1f - t * 0.3f));
+                    Apply(c);
+                });
+            }
+        }
+
+        /// <summary>The cards fade to opacity and drop by offset (a loss), stay so for hold seconds, then come back.</summary>
+        public void Dim(float opacity, Vector2 offset, TweenSettings timing, float hold)
+        {
+            TweenSettings back = timing;
+            back.startDelay = hold;
+            foreach (Card c in cards)
+            {
+                c.react.Stop();
+                Vector2 from = c.extra;
+                float fromOpacity = c.element.resolvedStyle.opacity;
+                void Set(float t)
+                {
+                    c.extra = Vector2.LerpUnclamped(from, offset, t);
+                    c.element.style.opacity = Mathf.Lerp(fromOpacity, opacity, t);
+                    Apply(c);
+                }
+                c.react = Tween.Custom(new TweenSettings<float>(0f, 1f, timing), Set)
+                    .OnComplete(() => c.react = Tween.Custom(new TweenSettings<float>(1f, 0f, back), Set));
+            }
+        }
+
+        /// <summary>The cards wind up, then whip off the table one after another, and are removed.</summary>
         public void Clear()
         {
             if (cards.Count == 0) return;
-            foreach (Card card in cards)
+            for (int i = 0; i < cards.Count; i++)
             {
-                card.move.Stop();
-                card.reveal.Stop();
-                Card c = card;
-                Vector2 from = c.position, to = from + motion.clearOffset;
+                Card c = cards[i];
+                c.move.Stop();
+                c.turn.Stop();
+                c.bounce.Stop();
+                c.react.Stop();
+                c.reveal.Stop();
+                Vector2 from = c.position, windup = from + motion.clearWindup, to = from + motion.clearOffset;
                 float fromTilt = c.tilt, toTilt = fromTilt + motion.clearSpin;
-                Tween.Custom(new TweenSettings<float>(0f, 1f, motion.clear), t =>
+                Sequence.Create(useUnscaledTime: true)
+                    .ChainDelay(i * motion.clearStagger)
+                    .Chain(Tween.Custom(new TweenSettings<float>(0f, 1f, new TweenSettings(motion.clearWindupSeconds, Ease.OutQuad, useUnscaledTime: true)), t =>
                     {
-                        c.position = Vector2.LerpUnclamped(from, to, t);
+                        c.position = Vector2.LerpUnclamped(from, windup, t);
+                        Apply(c);
+                    }))
+                    .ChainCallback(PlaySound)
+                    .Chain(Tween.Custom(new TweenSettings<float>(0f, 1f, motion.clear), t =>
+                    {
+                        c.position = Vector2.LerpUnclamped(windup, to, t);
                         c.tilt = Mathf.LerpUnclamped(fromTilt, toTilt, t);
                         Apply(c);
-                    })
-                    .OnComplete(c.element.RemoveFromHierarchy);
+                    }))
+                    .ChainCallback(c.element.RemoveFromHierarchy);
             }
             cards.Clear();
             TotalChanged?.Invoke();
         }
 
-        private void MoveToSlot(Card card, int index, TweenSettings timing)
+        // Position and tilt run on their own timings (a new card's tilt overshoots its slot); a lifted card shrinks as it flies.
+        private void MoveToSlot(Card card, int index, TweenSettings moveTiming, TweenSettings tiltTiming, bool lifted)
         {
             Slot(index, cards.Count, out Vector2 to, out float toTilt);
             card.move.Stop();
+            card.turn.Stop();
             Vector2 from = card.position;
-            float fromTilt = card.tilt;
-            card.move = Tween.Custom(new TweenSettings<float>(0f, 1f, timing), t =>
+            float fromTilt = card.tilt, fromScale = card.scale;
+            card.move = Tween.Custom(new TweenSettings<float>(0f, 1f, moveTiming), t =>
                 {
                     card.position = Vector2.LerpUnclamped(from, to, t);
-                    card.tilt = Mathf.LerpUnclamped(fromTilt, toTilt, t);
+                    if (lifted) card.scale = Mathf.Lerp(fromScale, 1f, t);
                     Apply(card);
                 })
                 .OnComplete(() => Land(card));
+            card.turn = Tween.Custom(new TweenSettings<float>(0f, 1f, tiltTiming), t =>
+            {
+                card.tilt = Mathf.LerpUnclamped(fromTilt, toTilt, t);
+                Apply(card);
+            });
         }
 
         private void Land(Card card)
         {
             if (card.landed) return;
             card.landed = true;
+            Bounce(card, motion.land);
+            PlaySound();
+            CardLanded?.Invoke();
             if (card.flipOnLand) Flip(card);
             else if (card.faceUp) TotalChanged?.Invoke();
         }
 
+        private void Bounce(Card card, WobbleMotion wobble)
+        {
+            card.bounce.Stop();
+            card.bounce = Tween.Custom(new TweenSettings<float>(0f, wobble.duration, new TweenSettings(wobble.duration, Ease.Linear, useUnscaledTime: true)), t =>
+            {
+                card.scale = 1f + Juice.WobbleScale(wobble, t);
+                Apply(card);
+            });
+        }
+
+        // Lift and grow, hold (the suspense), flip (the total updates halfway), then slap down with a wobble.
         private void Flip(Card card)
         {
             card.flipped = true;
-            card.flip.Flip();
-            card.reveal = Tween.Delay(motion.holeFlip.timing.duration * 0.5f, () =>
-            {
-                card.faceUp = true;
-                TotalChanged?.Invoke();
-            }, useUnscaledTime: true);
+            card.bounce.Stop();
+            card.react.Stop();
+            CardMotion m = motion;
+            float half = m.holeFlip.timing.duration * 0.5f;
+            card.reveal = Sequence.Create(useUnscaledTime: true)
+                .Chain(Tween.Custom(new TweenSettings<float>(0f, 1f, new TweenSettings(m.revealLiftSeconds, Ease.OutQuad, useUnscaledTime: true)), t =>
+                {
+                    card.extra = new Vector2(0f, -m.revealLift * t);
+                    card.scale = Mathf.Lerp(1f, m.revealScale, t);
+                    Apply(card);
+                }))
+                .ChainDelay(m.revealHold)
+                .ChainCallback(() =>
+                {
+                    card.flip.Flip();
+                    PlaySound();
+                })
+                .ChainDelay(half)
+                .ChainCallback(() =>
+                {
+                    card.faceUp = true;
+                    TotalChanged?.Invoke();
+                })
+                .ChainDelay(half)
+                .Chain(Tween.Custom(new TweenSettings<float>(0f, 1f, new TweenSettings(m.revealSlapSeconds, Ease.OutExpo, useUnscaledTime: true)), t =>
+                {
+                    card.extra = new Vector2(0f, -m.revealLift * (1f - t));
+                    card.scale = Mathf.Lerp(m.revealScale, 1f, t);
+                    Apply(card);
+                }))
+                .ChainCallback(() => Bounce(card, m.revealLand));
+        }
+
+        private void PlaySound()
+        {
+            if (SoundManager.Instance) SoundManager.Instance.PlaySfx(motion.sound);
         }
 
         // Card i of n on an arc of motion.radius: centered on the hand, motion.stepAngle apart (squeezed to fit maxSpread).
@@ -158,8 +268,10 @@ namespace LoseJack.UI
 
         private static void Apply(Card card)
         {
-            card.element.style.translate = new Translate(card.position.x, card.position.y);
+            Vector2 p = card.position + card.extra;
+            card.element.style.translate = new Translate(p.x, p.y);
             card.element.style.rotate = new Rotate(new Angle(card.tilt, AngleUnit.Degree));
+            card.element.style.scale = new Scale(Vector2.one * card.scale);
         }
     }
 }

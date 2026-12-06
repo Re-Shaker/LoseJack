@@ -16,5 +16,8 @@ namespace LoseJack.Audio
 
         [Tooltip("Sound effects only: each play shifts the pitch by a random amount up to this, up or down (0.05 = 5%).")]
         [Range(0f, 0.5f)] public float pitchVariation;
+
+        [Tooltip("Seconds into the clip where playback starts (0 = from the beginning). Looping music still loops back to 0.")]
+        [Min(0f)] public float startTime;
     }
 }

@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7956a6c2b49226583575a1f71100a1cf, type: 3}
   m_Name: GameHudAnimation
   m_EditorClassIdentifier: 
+  cards:
+    sound: {fileID: 11400000, guid: b622ff90bc823cf602b9e895d7ebd785, type: 2}
