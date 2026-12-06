@@ -47,12 +47,17 @@ namespace LoseJack.UI
         {
             timer -= deltaTime;
             if (timer > 0f) return;
-            FlipMotion f = motion;
-            timer = f.timing.duration + Random.Range(f.interval.x, f.interval.y);
+            timer = motion.timing.duration + Random.Range(motion.interval.x, motion.interval.y);
+            Flip();
+        }
+
+        /// <summary>Flips once now (FlipMotion.turn: a half turn swaps the sides).</summary>
+        public void Flip()
+        {
             flip.Stop();
             float start = turned;
-            turned += f.turn;
-            flip = Tween.Custom(new TweenSettings<float>(0f, 1f, f.timing), t => Apply(start, t));
+            turned += motion.turn;
+            flip = Tween.Custom(new TweenSettings<float>(0f, 1f, motion.timing), t => Apply(start, t));
         }
 
         /// <summary>Stops, shows the face, and waits this many seconds before the next flip.</summary>

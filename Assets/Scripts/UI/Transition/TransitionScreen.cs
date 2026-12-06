@@ -34,6 +34,9 @@ namespace LoseJack.UI
 
         public event Action Finished;
 
+        /// <summary>Raised as the wipe starts uncovering the screen (with the revealing callback), also after Play(scene) loads a scene.</summary>
+        public event Action Revealing;
+
         public bool IsPlaying { get; private set; }
 
         private VisualElement overlay;
@@ -194,6 +197,7 @@ namespace LoseJack.UI
                 yield return WaitWhileCovered(scene, covered, hold);
 
                 revealing?.Invoke();
+                Revealing?.Invoke();
                 motion = Sequence.Create(useUnscaledTime: true)
                     .Group(Tween.Custom(new TweenSettings<float>(1f, 0f, a.reducedFade), SetFade));
                 yield return motion.ToYieldInstruction();
@@ -227,6 +231,7 @@ namespace LoseJack.UI
 
                 // Out: Chase's trailing diagonal edge sweeps off-screen to reveal the new screen.
                 revealing?.Invoke();
+                Revealing?.Invoke();
                 motion = Sequence.Create(useUnscaledTime: true)
                     .Group(Tween.Custom(new TweenSettings<float>(0f, dir, a.exit), SetChase));
                 yield return motion.ToYieldInstruction();

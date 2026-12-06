@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ced1937e6a344ac0a9f905cc9237a5b, type: 3}
   m_Name: Figma Mapping
   m_EditorClassIdentifier: Unity.UIToolkit.Figma.Editor::Unity.UIToolkit.Figma.FigmaImportSettings
-  fontMap: []
+  fontMap:
+  - family: Times New Roman
+    font: {fileID: 11400000, guid: 0e07bb9fe11ea194dba756da18c12c25, type: 2}
   classPrefix: 
   controlMap: []

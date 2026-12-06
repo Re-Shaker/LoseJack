@@ -60,6 +60,15 @@ namespace LoseJack.Economy
             Changed?.Invoke();
         }
 
+        /// <summary>Double down: takes the bet again from the wallet (as much as it holds) and doubles the stake.</summary>
+        public void DoubleBet()
+        {
+            int extra = Math.Min(CurrentBet, Wallet);
+            Wallet -= extra;
+            CurrentBet += extra;
+            Changed?.Invoke();
+        }
+
         /// <summary>Applies the hand's outcome to the money and uses up one hand.</summary>
         public void Settle(HandOutcome outcome)
         {

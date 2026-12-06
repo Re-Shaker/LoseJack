@@ -42,6 +42,10 @@ namespace LoseJack.Core
         public IReadOnlyList<CardData> DealerHand => dealerHand;
         public bool DealerHoleCardFaceUp => dealerHoleCardFaceUp;
 
+        /// <summary>Double down is allowed on the player's first two cards, if the wallet can match the bet (never after All-In).</summary>
+        public bool CanDoubleDown => currentState == GameState.PlayerTurn && playerHand.Count == 2
+                                     && vaultEconomy.CurrentBet > 0 && vaultEconomy.Wallet >= vaultEconomy.CurrentBet;
+
         private int PlayerTotal => DeckManager.EvaluateHand(playerHand);
         private int DealerTotal => DeckManager.EvaluateHand(dealerHand);
 
@@ -114,6 +118,16 @@ namespace LoseJack.Core
             }
         }
 
+        /// <summary>Doubles the bet, deals exactly one more card, then the dealer plays.</summary>
+        public void DoubleDown()
+        {
+            if (CanDoubleDown)
+            {
+                vaultEconomy.DoubleBet();
+                StartCoroutine(HitRoutine(true));
+            }
+        }
+
         public void Stand()
         {
             if (currentState == GameState.PlayerTurn)
@@ -148,7 +162,7 @@ namespace LoseJack.Core
             SetState(GameState.PlayerTurn);
         }
 
-        private IEnumerator HitRoutine()
+        private IEnumerator HitRoutine(bool thenStand = false)
         {
             SetState(GameState.Dealing); // locks Hit/Stand while the card lands
             DealCard(false, true);
@@ -162,6 +176,10 @@ namespace LoseJack.Core
                 yield return StartCoroutine(ResolveRoutine());
             }
             else if (total == 21)
+            {
+                yield return StartCoroutine(DealerRoutine());
+            }
+            else if (thenStand)
             {
                 yield return StartCoroutine(DealerRoutine());
             }
