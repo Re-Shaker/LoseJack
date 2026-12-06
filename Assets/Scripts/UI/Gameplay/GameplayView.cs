@@ -1,10 +1,16 @@
 using System.Collections.Generic;
 using LoseJack.Core;
 using LoseJack.Deck;
+using LoseJack.Economy;
+using PrimeTween;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// The gameplay HUD and table. Buttons call the On...Clicked methods; everything shown is refreshed from
+/// GameManager / VaultEconomy events (no per-frame polling).
+/// </summary>
 public class GameplayView : MonoBehaviour
 {
     [Header("Refs")]
@@ -14,9 +20,17 @@ public class GameplayView : MonoBehaviour
     [Tooltip("52 sprite. Urutan: Hearts A-K, Diamonds A-K, Clubs A-K, Spades A-K")]
     [SerializeField] private Sprite[] cardFaceSprites = new Sprite[52];
 
+    [Header("Buttons")]
+    [Tooltip("Usable only while betting.")]
+    [SerializeField] private List<Button> betButtons = new List<Button>();
+    [Tooltip("Hit / Stand: usable only on the player's turn.")]
+    [SerializeField] private List<Button> playerButtons = new List<Button>();
+
     [Header("Top Bar")]
     [SerializeField] private TMP_Text quotaText;
     [SerializeField] private Slider quotaSlider;
+    [SerializeField] private float quotaSliderDuration = 0.4f;
+    [SerializeField] private Ease quotaSliderEase = Ease.OutCubic;
     [SerializeField] private TMP_Text handsText;
     [SerializeField] private TMP_Text streakText;
 
@@ -28,8 +42,12 @@ public class GameplayView : MonoBehaviour
     [SerializeField] private Image vaultImage;
     [SerializeField] private Sprite vaultIntact;
     [SerializeField] private Sprite vaultCracked;
+    [Tooltip("The vault shows cracked once it holds this fraction of the quota target.")]
+    [SerializeField, Range(0f, 1f)] private float vaultCrackedAt = 0.5f;
     [SerializeField] private TMP_Text vaultAmountText;
     [SerializeField] private TMP_Text projectedText;
+    [Tooltip("Shown instead of the projected shatter while the vault is empty.")]
+    [SerializeField, TextArea] private string emptyVaultText = "VAULT EMPTY\nLOSE TO FILL IT";
 
     [Header("Bottom Dock")]
     [SerializeField] private TMP_Text walletText;
@@ -39,107 +57,161 @@ public class GameplayView : MonoBehaviour
     [SerializeField] private float dealerY = 1.9f;
     [SerializeField] private float playerY = -1.9f;
 
-    private readonly List<CardView> dealerViews = new();
-    private readonly List<CardView> playerViews = new();
-    private readonly List<CardData> dealerShown = new();
-    private readonly List<CardData> playerShown = new();
-    private readonly List<CardData> tempHand = new();
+    private readonly List<CardView> dealerViews = new List<CardView>();
+    private readonly List<CardView> playerViews = new List<CardView>();
+    private Tween quotaSliderTween;
 
     // ===== Dipanggil dari OnClick tombol =====
     public void OnStartClicked() => gameManager.StartRun();
+    public void OnQuickBet(int percent) => gameManager.PlaceBetPercent(percent);
+    public void OnAllInClicked() => gameManager.PlaceBet(0, true);
+    public void OnHitClicked() => gameManager.Hit();
+    public void OnStandClicked() => gameManager.Stand();
 
-    public void OnQuickBet(int percent)
+    private void OnEnable()
     {
-        int wallet = gameManager.VaultEconomy.Wallet;
-        int amount = Mathf.RoundToInt(wallet * percent / 100f / 10f) * 10;
-        amount = Mathf.Clamp(amount, 10, wallet);
-        gameManager.PlaceBet(amount, false);
+        if (gameManager == null || gameManager.VaultEconomy == null)
+        {
+            Debug.LogError("GameplayView: needs an enabled GameManager with a GameConfig.", this);
+            return;
+        }
+
+        gameManager.StateChanged += OnStateChanged;
+        gameManager.TableCleared += OnTableCleared;
+        gameManager.CardDealt += OnCardDealt;
+        gameManager.HoleCardRevealed += RefreshTotals;
+        gameManager.HoleCardRevealed += RevealHoleCard;
+        gameManager.VaultEconomy.Changed += OnEconomyChanged;
+
+        OnStateChanged(gameManager.CurrentState);
+        OnEconomyChanged();
+        RefreshTotals();
     }
 
-    public void OnAllInClicked() => gameManager.PlaceBet(0, true);
-    public void OnHitClicked() => gameManager.OnHitClicked();
-    public void OnStandClicked() => gameManager.OnStandClicked();
-
-    // ===== Tampilan =====
-    private void Update()
+    private void OnDisable()
     {
-        if (gameManager == null || gameManager.VaultEconomy == null) return;
-        var eco = gameManager.VaultEconomy;
+        quotaSliderTween.Stop();
+        if (gameManager == null || gameManager.VaultEconomy == null)
+        {
+            return;
+        }
+
+        gameManager.StateChanged -= OnStateChanged;
+        gameManager.TableCleared -= OnTableCleared;
+        gameManager.CardDealt -= OnCardDealt;
+        gameManager.HoleCardRevealed -= RefreshTotals;
+        gameManager.HoleCardRevealed -= RevealHoleCard;
+        gameManager.VaultEconomy.Changed -= OnEconomyChanged;
+    }
+
+    private void OnStateChanged(GameState state)
+    {
+        SetInteractable(betButtons, state == GameState.Betting);
+        SetInteractable(playerButtons, state == GameState.PlayerTurn);
+    }
+
+    private void OnEconomyChanged()
+    {
+        VaultEconomy eco = gameManager.VaultEconomy;
 
         quotaText.text = $"${eco.Wallet:N0} / ${eco.CurrentQuotaTarget:N0}";
-        float quotaProgress = eco.CurrentQuotaTarget > 0
-            ? (float)eco.Wallet / eco.CurrentQuotaTarget
-            : 0f;
-        quotaSlider.value = Mathf.MoveTowards(
-            quotaSlider.value,
-            Mathf.Clamp01(quotaProgress),
-            Time.deltaTime * 1.5f);
-        handsText.text = $"HANDS {eco.HandsLeft}/10";
+        float progress = eco.CurrentQuotaTarget > 0 ? Mathf.Clamp01((float)eco.Wallet / eco.CurrentQuotaTarget) : 0f;
+        quotaSliderTween.Stop();
+        quotaSliderTween = Tween.Custom(this, quotaSlider.value, progress, quotaSliderDuration,
+            (view, value) => view.quotaSlider.value = value, quotaSliderEase);
+
+        handsText.text = $"HANDS {eco.HandsLeft}/{eco.HandsPerQuota}";
         streakText.text = $"STREAK +{eco.LossStreak}x";
         streakText.gameObject.SetActive(eco.LossStreak > 0);
 
         vaultAmountText.text = $"${eco.VaultAmount:N0}";
-        projectedText.text =
-            $"SHATTER FOR ${eco.GetProjectedShatter(false):N0}\n" +
-            $"ALL-IN SHATTER: ${eco.GetProjectedShatter(true):N0}!";
-        vaultImage.sprite = eco.VaultAmount >= eco.CurrentQuotaTarget * 0.5f ? vaultCracked : vaultIntact;
+        projectedText.text = eco.VaultAmount <= 0
+            ? emptyVaultText
+            : $"SHATTER FOR ${eco.GetProjectedShatter(false):N0}\n" +
+              $"ALL-IN SHATTER: ${eco.GetProjectedShatter(true):N0}!";
+        bool cracked = eco.CurrentQuotaTarget > 0 && eco.VaultAmount >= eco.CurrentQuotaTarget * vaultCrackedAt;
+        vaultImage.sprite = cracked ? vaultCracked : vaultIntact;
 
         walletText.text = $"${eco.Wallet:N0}";
-
-        SyncRow(gameManager.DealerHand, dealerViews, dealerShown, dealerY, true);
-        SyncRow(gameManager.PlayerHand, playerViews, playerShown, playerY, false);
-
-        // Total
-        playerTotalText.text = gameManager.PlayerHand.Count == 0 ? "" : GetTotal(gameManager.PlayerHand, false);
-        dealerTotalText.text = gameManager.DealerHand.Count == 0 ? "" : GetTotal(gameManager.DealerHand, !gameManager.DealerHoleCardFaceUp);
     }
 
-    private string GetTotal(IReadOnlyList<CardData> hand, bool hideHole)
+    private void OnTableCleared()
     {
-        tempHand.Clear();
-        if (hideHole) tempHand.Add(hand[0]);
-        else tempHand.AddRange(hand);
-        int total = DeckManager.EvaluateHand(tempHand);
-        return hideHole ? $"{total} + ?" : total.ToString();
+        ClearRow(dealerViews);
+        ClearRow(playerViews);
+        RefreshTotals();
     }
 
-    private void SyncRow(IReadOnlyList<CardData> hand, List<CardView> views, List<CardData> shown, float y, bool isDealer)
+    private void OnCardDealt(CardData card, bool toDealer, bool faceUp)
     {
-        // Rebuild kalau tangan di-reset atau isinya berubah
-        bool mismatch = views.Count > hand.Count;
-        for (int i = 0; !mismatch && i < views.Count; i++)
+        CardView view = Instantiate(cardPrefab, cardsRoot);
+        view.SetupCard(card, GetFaceSprite(card));
+        view.ShowFace(faceUp);
+
+        List<CardView> row = toDealer ? dealerViews : playerViews;
+        row.Add(view);
+        LayoutRow(row, toDealer ? dealerY : playerY);
+        RefreshTotals();
+    }
+
+    private void RevealHoleCard()
+    {
+        if (dealerViews.Count > 1)
         {
-            if (shown[i].rank != hand[i].rank || shown[i].suit != hand[i].suit) mismatch = true;
+            dealerViews[1].ShowFace(true);
         }
+    }
 
-        if (mismatch)
+    private void RefreshTotals()
+    {
+        IReadOnlyList<CardData> player = gameManager.PlayerHand;
+        IReadOnlyList<CardData> dealer = gameManager.DealerHand;
+
+        playerTotalText.text = player.Count == 0 ? "" : DeckManager.EvaluateHand(player).ToString();
+        if (dealer.Count == 0)
         {
-            foreach (CardView v in views)
+            dealerTotalText.text = "";
+        }
+        else if (!gameManager.DealerHoleCardFaceUp && dealer.Count > 1)
+        {
+            dealerTotalText.text = $"{dealer[0].GetBaseValue()} + ?";
+        }
+        else
+        {
+            dealerTotalText.text = DeckManager.EvaluateHand(dealer).ToString();
+        }
+    }
+
+    private void LayoutRow(List<CardView> row, float y)
+    {
+        for (int i = 0; i < row.Count; i++)
+        {
+            float x = (i - (row.Count - 1) * 0.5f) * cardSpacing;
+            row[i].transform.localPosition = new Vector3(x, y, 0f);
+        }
+    }
+
+    private static void ClearRow(List<CardView> row)
+    {
+        foreach (CardView view in row)
+        {
+            if (view != null)
             {
-                if (v != null) Destroy(v.gameObject);
+                Destroy(view.gameObject);
             }
-            views.Clear();
-            shown.Clear();
         }
 
-        // Spawn kartu baru
-        while (views.Count < hand.Count)
-        {
-            CardData data = hand[views.Count];
-            CardView view = Instantiate(cardPrefab, cardsRoot);
-            view.SetupCard(data, GetFaceSprite(data));
-            views.Add(view);
-            shown.Add(data);
-        }
+        row.Clear();
+    }
 
-        // Posisi dan sisi kartu
-        for (int i = 0; i < views.Count; i++)
+    private static void SetInteractable(List<Button> buttons, bool interactable)
+    {
+        foreach (Button button in buttons)
         {
-            float x = (i - (views.Count - 1) * 0.5f) * cardSpacing;
-            views[i].transform.localPosition = new Vector3(x, y, 0f);
-
-            bool faceUp = !isDealer || i != 1 || gameManager.DealerHoleCardFaceUp;
-            views[i].ShowFace(faceUp);
+            if (button != null)
+            {
+                button.interactable = interactable;
+            }
         }
     }
 
@@ -151,6 +223,7 @@ public class GameplayView : MonoBehaviour
             Debug.LogWarning($"Sprite kartu tidak ditemukan: {data.suit} rank {data.rank} (index {index})", this);
             return null;
         }
+
         return cardFaceSprites[index];
     }
 }

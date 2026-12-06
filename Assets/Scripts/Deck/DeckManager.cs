@@ -5,17 +5,27 @@ namespace LoseJack.Deck
 {
     public class DeckManager
     {
-        private const int ReshuffleThreshold = 12;
-        private readonly List<CardData> shoe = new(52);
+        private readonly int reshuffleBelow;
+        private readonly List<CardData> shoe = new List<CardData>(52);
 
-        public DeckManager()
+        public DeckManager(int reshuffleBelow)
         {
+            this.reshuffleBelow = reshuffleBelow;
             RebuildAndShuffle();
+        }
+
+        /// <summary>Call between hands only: rebuilding mid-hand would put cards on the table back in the shoe.</summary>
+        public void ShuffleIfLow()
+        {
+            if (shoe.Count < reshuffleBelow)
+            {
+                RebuildAndShuffle();
+            }
         }
 
         public CardData DrawCard()
         {
-            if (shoe.Count < ReshuffleThreshold)
+            if (shoe.Count == 0)
             {
                 RebuildAndShuffle();
             }
@@ -26,7 +36,7 @@ namespace LoseJack.Deck
             return card;
         }
 
-        public static int EvaluateHand(List<CardData> hand)
+        public static int EvaluateHand(IReadOnlyList<CardData> hand)
         {
             int total = 0;
             int aceCount = 0;

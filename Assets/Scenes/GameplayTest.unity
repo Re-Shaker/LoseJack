@@ -688,14 +688,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9619447670a9c1c4fa833c2f87755586, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoseJack.Core.GameManager
-  betButtons:
-  - {fileID: 1455377509}
-  - {fileID: 1414354158}
-  - {fileID: 222664204}
-  - {fileID: 1068758919}
-  playerButtons:
-  - {fileID: 538228789}
-  - {fileID: 294542155}
+  config: {fileID: 11400000, guid: 6d5c7507defeb0bdadc706fa071d5ea1, type: 2}
+  startOnPlay: 1
 --- !u!4 &476588994
 Transform:
   m_ObjectHideFlags: 0

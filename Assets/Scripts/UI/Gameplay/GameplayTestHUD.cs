@@ -26,11 +26,8 @@ public class GameplayTestHUD : MonoBehaviour
     // Parameter int diisi di Inspector: 25, 50, 75
     public void OnQuickBet(int percent)
     {
-        int wallet = gameManager.VaultEconomy.Wallet;
-        int amount = Mathf.RoundToInt(wallet * percent / 100f / 10f) * 10; // bulatkan ke $10
-        amount = Mathf.Clamp(amount, 10, wallet);
-        Log($"Bet {percent}% = ${amount}");
-        gameManager.PlaceBet(amount, false);
+        Log($"Bet {percent}%");
+        gameManager.PlaceBetPercent(percent);
     }
 
     public void OnAllInClicked()
@@ -39,13 +36,13 @@ public class GameplayTestHUD : MonoBehaviour
         gameManager.PlaceBet(0, true); // nanti diganti hold 0.5s
     }
 
-    public void OnHitClicked() => gameManager.OnHitClicked();
-    public void OnStandClicked() => gameManager.OnStandClicked();
+    public void OnHitClicked() => gameManager.Hit();
+    public void OnStandClicked() => gameManager.Stand();
 
     // ===== Tampilan =====
     private void Update()
     {
-        if (gameManager == null) return;
+        if (gameManager == null || gameManager.VaultEconomy == null) return;
         var eco = gameManager.VaultEconomy;
         var state = gameManager.CurrentState;
 

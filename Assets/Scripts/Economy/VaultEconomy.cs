@@ -1,155 +1,120 @@
+using System;
+using LoseJack.Core;
+
 namespace LoseJack.Economy
 {
+    /// <summary>Wallet, bet, vault and quota money. Raises Changed once after each change.</summary>
     public class VaultEconomy
     {
-        private const int HandsPerQuota = 10;
-        private int quotaVaultSeed;
+        private readonly GameConfig config;
+
+        public event Action Changed;
 
         public int Wallet { get; private set; }
         public int CurrentBet { get; private set; }
-        public int VaultAmount { get; private set; }
-        public int QuotaIndex { get; private set; }
-        public int CurrentQuotaTarget { get; private set; }
-        public int HandsLeft { get; private set; }
-        public int ConsecutiveLosses { get; private set; }
-        public int LossStreak { get; private set; }
         public bool IsAllIn { get; private set; }
-        public int BiggestSingleShatter { get; set; }
+        public int VaultAmount { get; private set; }
+        public int LossStreak { get; private set; }
+        public int QuotaIndex { get; private set; }
+        public int HandsLeft { get; private set; }
+        public int BiggestSingleShatter { get; private set; }
 
-        public void SetupQuota(int index)
+        public int HandsPerQuota => config.handsPerQuota;
+        public int CurrentQuotaTarget => config.quotas[QuotaIndex].target;
+        public bool IsLastQuota => QuotaIndex >= config.quotas.Length - 1;
+
+        public VaultEconomy(GameConfig config)
         {
-            int target;
-            int vaultSeed;
+            this.config = config;
+        }
 
-            switch (index)
+        /// <summary>Quota 0 also resets the wallet and run stats; later quotas keep the wallet.</summary>
+        public void StartQuota(int index)
+        {
+            if (index < 0 || index >= config.quotas.Length)
             {
-                case 0:
-                    target = 1000;
-                    vaultSeed = 100;
-                    Wallet = 200;
-                    break;
-                case 1:
-                    target = 10000;
-                    vaultSeed = 500;
-                    break;
-                case 2:
-                    target = 100000;
-                    vaultSeed = 2500;
-                    break;
-                default:
-                    throw new System.ArgumentOutOfRangeException(nameof(index));
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            if (index == 0)
+            {
+                Wallet = config.startWallet;
+                BiggestSingleShatter = 0;
             }
 
             QuotaIndex = index;
-            CurrentQuotaTarget = target;
-            quotaVaultSeed = vaultSeed;
-            VaultAmount = vaultSeed;
-            HandsLeft = HandsPerQuota;
+            VaultAmount = config.quotas[index].vaultSeed;
+            HandsLeft = config.handsPerQuota;
             CurrentBet = 0;
-            ConsecutiveLosses = 0;
-            LossStreak = 0;
             IsAllIn = false;
+            LossStreak = 0;
+            Changed?.Invoke();
         }
 
         public void CommitBet(int amount, bool allIn)
         {
-            int bet = amount < 0 ? 0 : amount;
-            if (bet > Wallet)
-            {
-                bet = Wallet;
-            }
-
+            int bet = Math.Max(0, Math.Min(amount, Wallet));
             Wallet -= bet;
             CurrentBet = bet;
             IsAllIn = allIn;
+            Changed?.Invoke();
         }
 
-        public void ConsumeHand()
+        /// <summary>Applies the hand's outcome to the money and uses up one hand.</summary>
+        public void Settle(HandOutcome outcome)
         {
-            if (HandsLeft <= 0)
+            if (HandsLeft > 0)
             {
-                throw new System.InvalidOperationException("No hands remain in the current quota.");
+                HandsLeft--;
             }
 
-            HandsLeft--;
-        }
-
-        public void CreditWallet(long amount)
-        {
-            if (amount < 0)
+            switch (outcome)
             {
-                throw new System.ArgumentOutOfRangeException(nameof(amount));
+                case HandOutcome.Push:
+                    Credit(CurrentBet);
+                    break;
+                case HandOutcome.Loss:
+                    VaultAmount = AddClamped(VaultAmount, (long)CurrentBet * config.lossDepositMultiplier);
+                    LossStreak++;
+                    break;
+                case HandOutcome.Win:
+                    Credit((long)CurrentBet * 2);
+                    LossStreak = 0;
+                    break;
+                case HandOutcome.Shatter:
+                    int payout = GetProjectedShatter(false);
+                    Credit((long)CurrentBet * 2);
+                    Credit(payout);
+                    BiggestSingleShatter = Math.Max(BiggestSingleShatter, payout);
+                    VaultAmount = config.quotas[QuotaIndex].vaultSeed;
+                    LossStreak = 0;
+                    break;
             }
 
-            Wallet = amount > int.MaxValue - (long)Wallet
-                ? int.MaxValue
-                : Wallet + (int)amount;
-        }
-
-        public void ApplyLossDeposit()
-        {
-            long deposit = (long)CurrentBet * 2;
-            long newVaultAmount = VaultAmount + deposit;
-            VaultAmount = newVaultAmount > int.MaxValue ? int.MaxValue : (int)newVaultAmount;
-            ConsecutiveLosses++;
-            LossStreak++;
             CurrentBet = 0;
             IsAllIn = false;
+            Changed?.Invoke();
         }
 
-        public void ApplyPushRefund()
+        /// <summary>Vault multiplier a shatter would use now: All-In or exact 21, plus the loss streak.</summary>
+        public int GetShatterMultiplier(bool assumeAllIn)
         {
-            Wallet += CurrentBet;
-            CurrentBet = 0;
-            IsAllIn = false;
-        }
-
-        public void ResolveSafeWin()
-        {
-            CurrentBet = 0;
-            IsAllIn = false;
-            LossStreak = 0;
-        }
-
-        public int CalculateShatterPayout(bool isExact21)
-        {
-            if (!isExact21 && !IsAllIn)
-            {
-                return 0;
-            }
-
-            int payout = CalculatePayout(GetShatterMultiplier(false));
-            if (payout > BiggestSingleShatter)
-            {
-                BiggestSingleShatter = payout;
-            }
-
-            VaultAmount = quotaVaultSeed;
-            LossStreak = 0;
-            CurrentBet = 0;
-            IsAllIn = false;
-            return payout;
-        }
-
-        public void ResetStreak()
-        {
-            LossStreak = 0;
+            return (assumeAllIn || IsAllIn ? config.allInMultiplier : config.exact21Multiplier) + LossStreak;
         }
 
         public int GetProjectedShatter(bool assumeAllIn)
         {
-            return CalculatePayout(GetShatterMultiplier(assumeAllIn));
+            return AddClamped(0, (long)VaultAmount * GetShatterMultiplier(assumeAllIn));
         }
 
-        private long GetShatterMultiplier(bool assumeAllIn)
+        private void Credit(long amount)
         {
-            return (assumeAllIn || IsAllIn ? 3L : 1L) + LossStreak;
+            Wallet = AddClamped(Wallet, amount);
         }
 
-        private int CalculatePayout(long multiplier)
+        private static int AddClamped(int value, long amount)
         {
-            long payout = (long)VaultAmount * multiplier;
-            return payout > int.MaxValue ? int.MaxValue : (int)payout;
+            return (int)Math.Min(int.MaxValue, value + amount);
         }
     }
 }

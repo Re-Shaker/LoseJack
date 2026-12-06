@@ -865,6 +865,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccd35921d694a634483fb9f28a89d10f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayView
+  betButtons:
+  - {fileID: 558434277}
+  - {fileID: 998039598}
+  - {fileID: 186041640}
+  - {fileID: 1233271024}
+  playerButtons:
+  - {fileID: 1926220744}
+  - {fileID: 979952431}
   gameManager: {fileID: 1975415925}
   cardPrefab: {fileID: -859825215901239951, guid: e7200fb1a8b30f14787602bbdc82a791, type: 3}
   cardsRoot: {fileID: 2061922109}
@@ -2800,6 +2808,7 @@ GameObject:
   - component: {fileID: 1233271026}
   - component: {fileID: 1233271025}
   - component: {fileID: 1233271024}
+  - component: {fileID: 1233271027}
   m_Layer: 5
   m_Name: Btn_AllIn
   m_TagString: Untagged
@@ -2869,6 +2878,23 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 1233271025}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1233271027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233271022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1faf20966943e7b900c4150c7f9f6353, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LoseJack.UI.HoldButton
+  holdDuration: 0.5
+  fill: {fileID: 0}
+  held:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 338547716}
@@ -3904,14 +3930,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9619447670a9c1c4fa833c2f87755586, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoseJack.Core.GameManager
-  betButtons:
-  - {fileID: 558434277}
-  - {fileID: 998039598}
-  - {fileID: 186041640}
-  - {fileID: 1233271024}
-  playerButtons:
-  - {fileID: 1926220744}
-  - {fileID: 979952431}
+  config: {fileID: 11400000, guid: 6d5c7507defeb0bdadc706fa071d5ea1, type: 2}
+  startOnPlay: 1
 --- !u!4 &1975415926
 Transform:
   m_ObjectHideFlags: 0
